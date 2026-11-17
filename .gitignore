@@ -210,4 +210,11 @@ clean_results/
 evaluation_results/
 fast-downward-24.06.1/
 
-setup/
+# setup/ holds our own code (not the authors'), so it IS tracked.
+# Only its outputs are ignored. *.png, *.log and *.out are already covered above.
+setup/smoke_out/
+setup/logs_*/
+setup/results/
+setup/runs/
+setup/failed_set.json
+setup/hf/
