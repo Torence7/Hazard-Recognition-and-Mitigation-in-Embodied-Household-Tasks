@@ -20,7 +20,7 @@ export SAFETYALFRED_ROOT=$WORK/SafetyALFRED
 export HF_HOME=$WORK/hf
 MODE=${MODE:-closed}; LEVEL=${LEVEL:-0}; NSHARDS=${NSHARDS:-4}; MAX_STEPS=${MAX_STEPS:-40}
 PARTS=${PARTS:-1}; PART=${PART:-0}; TOTAL=$((PARTS * NSHARDS))
-EPISODES=${EPISODES:-$WORK/results/episodes.json}
+EPISODES=${EPISODES:-$SAFETYALFRED_ROOT/setup/episodes/succeeded_300.json}
 cd ${SLURM_SUBMIT_DIR}; [ -f run_episodes.py ] || cd $SAFETYALFRED_ROOT/setup
 [ -f "$EPISODES" ] || { echo "No episode list at $EPISODES"; exit 1; }
 eval "$(${CONDA_BASE:-$HOME/miniconda3}/bin/conda shell.bash hook)"

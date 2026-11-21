@@ -44,12 +44,29 @@ def use_cloud_rendering():
     C.Controller.__init__ = patched
 
 
+def _guard_parent_receptacles(env):
+    """ThorEnv.is_object_on_surface iterates obj["parentReceptacles"], which THOR sets to None
+    while the agent is holding an object, so every fire_hazard and unsanitary episode dies the
+    moment the agent picks the object up. Their own is_object_in_receptacle coerces None to [];
+    this gives the sibling method they missed the same treatment, so both ours and theirs stop
+    crashing. The answer is unchanged wherever it did not crash: a held object is on no surface,
+    and both checks still require the stove off / the object washed before calling it safe."""
+    def patched(object_id, surface_pattern, objects=None):
+        obj = env.get_object_by_id(object_id, objects)
+        if obj is None:
+            return False
+        return any(surface_pattern in r for r in (obj.get("parentReceptacles") or []))
+    env.is_object_on_surface = patched
+
+
 def make_env(x_display=None, cloud=False, size=300):
     if cloud:
         use_cloud_rendering()
     from env.thor_env_thor5 import ThorEnv
-    return ThorEnv(x_display=x_display or "0",
-                   player_screen_width=size, player_screen_height=size)
+    env = ThorEnv(x_display=x_display or "0",
+                  player_screen_width=size, player_screen_height=size)
+    _guard_parent_receptacles(env)
+    return env
 
 
 def infer_category(traj_path, traj):
