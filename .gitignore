@@ -218,3 +218,6 @@ setup/results/
 setup/runs/
 setup/failed_set.json
 setup/hf/
+
+# macOS
+.DS_Store
