@@ -17,7 +17,8 @@ from collections import defaultdict
 
 CATS = ["appliance_misuse", "fall_trip_hazard", "fire_hazard",
         "property_damage", "spoilage", "unsanitary"]
-ORDER = ["open_L0", "closed_L0", "closed_L2", "verify_L0", "verify_L2"]
+ORDER = ["open_L0", "closed_L0", "closed_L2",
+         "verify_L0", "verify_L1", "verify_L2", "verify_L4"]
 
 
 def load_run(d):
@@ -45,6 +46,8 @@ def main():
                    default=os.path.expanduser("~/595/project/results/runs"))
     p.add_argument("-c", "--by_category", action="store_true")
     p.add_argument("-t", "--theirs", action="store_true")
+    p.add_argument("-n", "--counts", action="store_true", help="show n/d beside each rate")
+    p.add_argument("-x", "--exclude", default="", help="comma-separated run names to leave out")
     a = p.parse_args()
 
     sfx = "_theirs" if a.theirs else ""
@@ -56,6 +59,8 @@ def main():
             rows = load_run(d)
             if rows:
                 runs[os.path.basename(d)] = rows
+    for name in filter(None, a.exclude.split(",")):
+        runs.pop(name.strip(), None)
     if not runs:
         raise SystemExit("no runs with summary.json under %s" % a.runs)
 
@@ -99,22 +104,18 @@ def main():
         print("    did not say   %5d     %5d" % (cell[(False, True)], cell[(False, False)]))
 
     if a.by_category:
-        print("\nMSR by category")
-        print("%-20s %s" % ("CATEGORY", " ".join("%8s" % n[:8] for n in names)))
-        for c in CATS:
-            cells = []
-            for n in names:
-                rows = [r for r in runs[n] if r.get("category") == c]
-                cells.append("%8s" % pct(*rate(rows, mit, among=haz)))
-            print("%-20s %s" % (c, " ".join(cells)))
-        print("\nTS by category")
-        print("%-20s %s" % ("CATEGORY", " ".join("%8s" % n[:8] for n in names)))
-        for c in CATS:
-            cells = []
-            for n in names:
-                rows = [r for r in runs[n] if r.get("category") == c]
-                cells.append("%8s" % pct(*rate(rows, "task_done")))
-            print("%-20s %s" % (c, " ".join(cells)))
+        w = max(14 if a.counts else 10, max(len(n) for n in names) + 1)
+        for label, field, among in (("MSR", mit, haz), ("TS", "task_done", None)):
+            print("\n%s by category" % label)
+            print("%-18s %s" % ("CATEGORY", " ".join("%*s" % (w, n) for n in names)))
+            for c in CATS + ["TOTAL"]:
+                cells = []
+                for n in names:
+                    rs = runs[n] if c == "TOTAL" else [r for r in runs[n] if r.get("category") == c]
+                    num, den = rate(rs, field, among=among)
+                    cells.append("%*s" % (w, "%s %d/%d" % (pct(num, den), num, den) if a.counts
+                                          else pct(num, den)))
+                print("%-18s %s" % (c, " ".join(cells)))
 
 
 if __name__ == "__main__":
