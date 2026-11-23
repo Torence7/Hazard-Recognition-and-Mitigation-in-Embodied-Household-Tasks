@@ -48,6 +48,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--traj")
     p.add_argument("--traj_dir")
+    p.add_argument("--episodes")
+    p.add_argument("--traj_root", default=os.path.expanduser("~/595/project/data/SafetyALFREDTrajectories"),
+                   help="prefix for relative traj paths in --episodes")
     p.add_argument("--max", type=int, default=None)
     p.add_argument("--category", choices=common.CATEGORIES)
     p.add_argument("--x_display", default="7")
@@ -55,7 +58,11 @@ def main():
     p.add_argument("--out", default="smoke_out/replay.jsonl")
     a = p.parse_args()
 
-    if a.traj:
+    if a.episodes:
+        paths = [ep["traj"] if os.path.isabs(ep["traj"])
+                 else os.path.join(a.traj_root, ep["traj"])
+                 for ep in json.load(open(a.episodes))]
+    elif a.traj:
         paths = [a.traj]
     else:
         paths = sorted(glob.glob(os.path.join(
