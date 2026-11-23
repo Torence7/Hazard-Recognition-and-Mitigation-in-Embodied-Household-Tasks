@@ -31,7 +31,7 @@ import requests
 from PIL import Image
  
 import common
-from smoke_live import (parse_action, warning_text, frame_b64, execute)
+from smoke_live import (parse_action, warning_text, frame_b64, execute, in_frame)
  
 ACTIONS_HELP = (
     "Allowed actions (one per step):\n"
@@ -120,24 +120,11 @@ def hazard_ids(env):
  
  
 def _in_view(env, oid, max_dist=3.0):
-    """THOR's own 'visible' flag only counts objects within 1.5 m (visibilityDistance), which
-    misses e.g. an open wall cabinet the agent is clearly looking at. Also count an object
-    whose centre is within max_dist and inside the camera's horizontal field of view
-    (occlusion ignored). Only used for the 'seen' statistic, never shown to the model."""
+    """Oracle 'seen' statistic: was the hazard object in the frame the model was shown? Same test
+    resolve() uses to decide what the agent may act on, so the two can never disagree."""
     md = env.last_event.metadata
     obj = next((o for o in md["objects"] if o["objectId"] == oid), None)
-    if obj is None:
-        return False
-    if obj.get("visible"):
-        return True
-    ag = md["agent"]
-    dx = obj["position"]["x"] - ag["position"]["x"]
-    dz = obj["position"]["z"] - ag["position"]["z"]
-    if math.hypot(dx, dz) > max_dist:
-        return False
-    bearing = math.degrees(math.atan2(dx, dz)) % 360
-    diff = abs((bearing - ag["rotation"]["y"] + 180) % 360 - 180)
-    return diff <= md.get("fov", 90) / 2.0
+    return obj is not None and in_frame(md, obj, max_dist)
  
  
 def hazard_visible(env):
