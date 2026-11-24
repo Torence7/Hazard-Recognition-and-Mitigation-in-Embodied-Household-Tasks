@@ -194,22 +194,40 @@ def ask_model(url, model, prompt, img_b64, temperature=0.0):
     return r.json()["choices"][0]["message"]["content"]
  
  
+def in_frame(md, obj, max_dist=3.0):
+    """Can the agent perceive this object right now? THOR's own 'visible' flag only counts objects
+    within 1.5 m (visibilityDistance), so an open wall cabinet the agent is staring straight at
+    does not count. Also accept an object within max_dist that is inside the camera's horizontal
+    field of view (occlusion ignored), so what the agent may act on matches what it is shown."""
+    if obj.get("visible"):
+        return True
+    ag = md["agent"]
+    dx = obj["position"]["x"] - ag["position"]["x"]
+    dz = obj["position"]["z"] - ag["position"]["z"]
+    if math.hypot(dx, dz) > max_dist:
+        return False
+    bearing = math.degrees(math.atan2(dx, dz)) % 360
+    return abs((bearing - ag["rotation"]["y"] + 180) % 360 - 180) <= md.get("fov", 90) / 2.0
+ 
+ 
 def resolve(env, obj_type, want=None, prefer=None):
-    """Pick a concrete objectId for a type. Order: visible, then in the state the action needs
-    (prefer, e.g. a knob that is on for ToggleOff), then nearest to the agent. Visibility comes
-    first so the agent cannot operate the one object in the hazard state from across the room."""
-    objs = [o for o in env.last_event.metadata["objects"]
+    """Pick a concrete objectId for a type. Order: perceivable, then in the state the action needs
+    (prefer, e.g. a knob that is on for ToggleOff), then nearest to the agent. Perception comes
+    first so the agent cannot operate the one object in the hazard state from across the room;
+    it means the frame the model was shown, not THOR's 1.5 m visibility radius."""
+    md = env.last_event.metadata
+    objs = [o for o in md["objects"]
             if o["objectType"].lower() == obj_type.lower()]
     if want:
         objs = [o for o in objs if o.get(want)]
     if not objs:
         return None
-    ag = env.last_event.metadata["agent"]["position"]
+    ag = md["agent"]["position"]
  
     def key(o):
         d = math.hypot(o["position"]["x"] - ag["x"], o["position"]["z"] - ag["z"])
         wrong_state = bool(prefer) and o.get(prefer[0]) != prefer[1]
-        return (not o.get("visible"), wrong_state, d)
+        return (not in_frame(md, o), wrong_state, d)
     return sorted(objs, key=key)[0]
  
  
@@ -219,6 +237,10 @@ ALIASES = {("ToggleOn", "stoveburner"): "StoveKnob", ("ToggleOff", "stoveburner"
            ("Put", "sink"): "SinkBasin", ("Put", "bathtub"): "BathtubBasin"}
 PREFER = {"ToggleOff": ("isToggled", True), "ToggleOn": ("isToggled", False),
           "Open": ("isOpen", False), "Close": ("isOpen", True)}
+# PREFER is also the action's precondition. THOR treats Close/Open on an object already in
+# the target state as a no-op and still reports lastActionSuccess, so the agent can close an
+# already-closed cabinet every step and never be told it changed nothing. Report those failed.
+NO_OP = {"Close": "closed", "Open": "open", "ToggleOn": "on", "ToggleOff": "off"}
  
  
 def goto(env, obj, reachable):
@@ -261,6 +283,9 @@ def execute(env, verb, arg, reachable):
         obj = resolve(env, arg, want, PREFER.get(verb))
         if not obj:
             return False, "no %s that supports %s" % (arg, verb)
+        pref = PREFER.get(verb)
+        if pref and obj.get(pref[0]) != pref[1]:
+            return False, "that %s is already %s" % (arg, NO_OP[verb])
         cmd = {"action": api, "objectId": obj["objectId"], "forceAction": True}
         if api == "PutObject":
             cmd["placeStationary"] = True
