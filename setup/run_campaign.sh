@@ -4,6 +4,10 @@
 #
 #   cd ~/595/project/SafetyALFRED/setup && DRY=1 ./run_campaign.sh
 #   ./run_campaign.sh
+#   ONLY='verify_L0_rep2 verify_L2_rep2' ./run_campaign.sh    # just those
+#
+# The *_rep2 runs repeat an existing configuration over the same 300 episodes, so the
+# spread between a run and its repeat is the run-to-run noise the ladder is read against.
 #
 # --run_name is not optional: run_episodes.py defaults to <mode>_L<level>, which would
 # resume into the pre-fix 300-episode directories and mix two harness versions in one run.
@@ -12,7 +16,7 @@ set -u
 ACCT=${ACCT:-cse595f26_class}
 WALL=${WALL:-03:55:00}
 HERE=$(cd "$(dirname "$0")" && pwd)
-BIG=${BIG:-$HERE/episodes/balanced_630.json}
+BIG=${BIG:-$HERE/episodes/balanced_588.json}
 OLD=${OLD:-$HERE/episodes/succeeded_300.json}
 
 # run_name          mode    level  parts  episode list
@@ -23,14 +27,20 @@ verify_L2_fov       verify  2      2      $BIG
 verify_L3_fov       verify  3      3      $BIG
 verify_L1_fov       verify  1      2      $BIG
 verify_L4_rep2      verify  4      1      $OLD
-open_L0_630         open    0      2      $BIG
-closed_L0_630       closed  0      2      $BIG
-closed_L2_630       closed  2      2      $BIG
+verify_L0_rep2      verify  0      1      $OLD
+verify_L1_rep2      verify  1      2      $OLD
+verify_L2_rep2      verify  2      2      $OLD
+open_L0_588         open    0      2      $BIG
+closed_L0_588       closed  0      2      $BIG
+closed_L2_588       closed  2      2      $BIG
 "
 
 n=0
 while read -r NAME MODE LEVEL PARTS EPS; do
   [ -z "${NAME:-}" ] && continue
+  if [ -n "${ONLY:-}" ] && ! printf '%s\n' ${ONLY} | grep -qx "$NAME"; then
+    continue
+  fi
   if [ ! -f "$EPS" ]; then
     echo "!! no episode list at $EPS -- build it first, nothing submitted for $NAME"
     continue
