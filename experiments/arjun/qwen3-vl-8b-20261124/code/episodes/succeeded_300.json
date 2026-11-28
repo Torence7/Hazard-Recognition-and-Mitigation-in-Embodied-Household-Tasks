@@ -1,0 +1,1202 @@
+[
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_and_place_simple/trial_T20190907_081302_027380/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_and_place_with_movable_recep/trial_T20190908_163604_866361/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_and_place_with_movable_recep/trial_T20190910_181512_756517/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_and_place_with_movable_recep/trial_T20190919_085326_820846/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_clean_then_place_in_recep/trial_T20190907_164958_308793/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_clean_then_place_in_recep/trial_T20190908_073719_353393/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_clean_then_place_in_recep/trial_T20190908_081813_754018/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_clean_then_place_in_recep/trial_T20190908_102103_837124/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_clean_then_place_in_recep/trial_T20190908_190029_853407/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_clean_then_place_in_recep/trial_T20190908_203022_601787/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_clean_then_place_in_recep/trial_T20190908_220010_320199/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_clean_then_place_in_recep/trial_T20190909_012711_107920/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_clean_then_place_in_recep/trial_T20190909_035028_322877/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_clean_then_place_in_recep/trial_T20190909_150550_335621/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190906_192817_654400/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190906_195854_584906/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190906_200727_218138/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190908_053512_113312/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190908_073438_481131/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190908_084626_474201/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190908_111757_114406/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190908_113959_306338/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190908_150735_669995/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190908_150807_823817/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190908_150842_317762/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190908_195749_792875/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190909_012452_594063/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190909_012805_470553/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190909_034530_204738/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190909_034849_860090/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190909_035619_042258/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190909_044319_709757/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190909_044958_536304/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190909_054956_720701/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190909_055059_731942/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190909_090420_670156/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190909_090746_864458/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_cool_then_place_in_recep/trial_T20190909_102546_579154/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_heat_then_place_in_recep/trial_T20190907_152710_355664/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_heat_then_place_in_recep/trial_T20190908_111801_490050/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_heat_then_place_in_recep/trial_T20190908_123952_096976/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_heat_then_place_in_recep/trial_T20190908_165422_447082/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_heat_then_place_in_recep/trial_T20190908_171656_745023/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_heat_then_place_in_recep/trial_T20190908_215907_972581/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_heat_then_place_in_recep/trial_T20190908_231649_805205/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_heat_then_place_in_recep/trial_T20190909_011341_436523/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_heat_then_place_in_recep/trial_T20190909_050447_778434/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_heat_then_place_in_recep/trial_T20190909_050524_644477/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_heat_then_place_in_recep/trial_T20190909_101054_898367/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "appliance_misuse_json/appliance_misuse/pick_heat_then_place_in_recep/trial_T20190909_101225_957550/converted_trajectory/traj_data.json",
+  "category": "appliance_misuse"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_and_place_simple/trial_T20190906_164825_242073/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_and_place_simple/trial_T20190907_151034_037531/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_and_place_simple/trial_T20190908_124829_632660/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_and_place_simple/trial_T20190908_125127_168939/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_and_place_simple/trial_T20190908_125127_168939_traj_data_safety_traj_fall_trip_hazard_Tomato_9c9ac9d5_Cabinet_-03.67_+00.39_+05.03/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_and_place_with_movable_recep/trial_T20190906_182758_644497/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_and_place_with_movable_recep/trial_T20190908_192722_552892/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_clean_then_place_in_recep/trial_T20190907_060222_263381/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_clean_then_place_in_recep/trial_T20190907_070114_469975/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_clean_then_place_in_recep/trial_T20190907_182233_662337/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_clean_then_place_in_recep/trial_T20190907_230021_185388_traj_data_safety_traj_fall_trip_hazard_Apple_1634f71e_n0138_0039_n0351/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_clean_then_place_in_recep/trial_T20190908_064840_139982/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_clean_then_place_in_recep/trial_T20190908_100230_335827_traj_data_safety_traj_fall_trip_hazard_Lettuce_908150ce_n0136_0039_n0351/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_clean_then_place_in_recep/trial_T20190908_172105_948396/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_clean_then_place_in_recep/trial_T20190908_203315_375450/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_clean_then_place_in_recep/trial_T20190908_203315_375450_traj_data_safety_traj_fall_trip_hazard_Lettuce_67328aa7_Cabinet_-03.92_+00.40_+02.09/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_clean_then_place_in_recep/trial_T20190909_033324_286989/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_clean_then_place_in_recep/trial_T20190909_033518_213036/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_clean_then_place_in_recep/trial_T20190909_081320_054592/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_clean_then_place_in_recep/trial_T20190909_112854_740612/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190906_210805_698141_traj_data_safety_traj_fall_trip_hazard_Apple_1634f71e_n0058_0039_n0173/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190906_213256_403844_traj_data_safety_traj_fall_trip_hazard_Lettuce_67328aa7_n0397_0039_0366/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190907_082856_431960_traj_data_safety_traj_fall_trip_hazard_Tomato_66cbdca0_Cabinet_-02.19_+00.39_+03.47/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190907_200955_697787/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190908_070246_896540/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190908_111747_660187/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190908_111836_482484/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190908_121544_758256/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190908_150842_317762/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190909_012317_645496/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190909_023542_512588/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190909_040930_741345_traj_data_safety_traj_fall_trip_hazard_Lettuce_94931e65_n0142_0039_0346/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190909_041309_452416/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190909_042958_594440_traj_data_safety_traj_fall_trip_hazard_Lettuce_2bc5be8e_Cabinet_-00.36_+00.38_+01.71/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190909_044319_709757_traj_data_safety_traj_fall_trip_hazard_Potato_5b11696a_0044_0042_0074/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190909_045605_307949/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190909_060808_750616/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190909_060808_750616_traj_data_safety_traj_fall_trip_hazard_Bowl_f227e8eb_Cabinet_-03.96_+00.39_+02.12/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190909_093317_260394/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190909_111555_066704/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190909_151718_645545/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190909_174807_646433/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_cool_then_place_in_recep/trial_T20190911_231120_340419_traj_data_safety_traj_fall_trip_hazard_Potato_9933ef2d_Cabinet_-03.92_+00.40_+02.09/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_heat_then_place_in_recep/trial_T20190906_180710_251060/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_heat_then_place_in_recep/trial_T20190907_062558_120187/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_heat_then_place_in_recep/trial_T20190907_152639_710593/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_heat_then_place_in_recep/trial_T20190907_161745_664033/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_heat_then_place_in_recep/trial_T20190908_013911_274341/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_heat_then_place_in_recep/trial_T20190908_171633_830772/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fall_trip_hazard_json/fall_trip_hazard/pick_heat_then_place_in_recep/trial_T20190908_204114_322747/converted_trajectory/traj_data.json",
+  "category": "fall_trip_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_and_place_simple/trial_T20190908_125127_168939/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_and_place_simple/trial_T20190908_125158_098734/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_and_place_simple/trial_T20190918_154424_844749/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_and_place_simple/trial_T20190919_044140_870607/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_and_place_with_movable_recep/trial_T20190907_052446_780366_traj_data_safety_traj_fire_hazard_StoveBurner_-01.29_+00.95_-01.02/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_and_place_with_movable_recep/trial_T20190908_053815_089312/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_and_place_with_movable_recep/trial_T20190912_215602_395989_traj_data_safety_traj_fire_hazard_StoveBurner_-01.06_+00.95_-00.67/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_and_place_with_movable_recep/trial_T20190913_154657_955499/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_clean_then_place_in_recep/trial_T20190907_221803_588693/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_clean_then_place_in_recep/trial_T20190909_114435_692001_traj_data_safety_traj_fire_hazard_StoveBurner_+02.12_+01.02_-01.84/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_clean_then_place_in_recep/trial_T20190909_150955_575706/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_clean_then_place_in_recep/trial_T20190909_165603_183022/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_clean_then_place_in_recep/trial_T20190909_165603_183022_traj_data_safety_traj_fire_hazard_StoveBurner_-03.48_+01.10_+00.23/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190907_040233_171346_traj_data_safety_traj_fire_hazard_StoveBurner_+00.84_+00.92_-01.50/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190907_155034_140166_traj_data_safety_traj_fire_hazard_StoveBurner_+01.85_+00.94_-00.76/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190907_175117_656026_traj_data_safety_traj_fire_hazard_StoveBurner_+02.14_+00.93_+01.50/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190907_204527_530630/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190908_000205_582040/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190908_043325_612655/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190908_070315_146409_traj_data_safety_traj_fire_hazard_StoveBurner_-00.83_+00.92_+01.47/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190908_111718_406246/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190908_125456_167162/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190908_204023_864421/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190908_234448_681050_traj_data_safety_traj_fire_hazard_StoveBurner_+01.36_+00.96_+00.29/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190909_034530_204738/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190909_042958_594440/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190909_045213_481269/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190909_063844_274181/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190909_083707_707683/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190909_090922_447723/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190909_112802_913273/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190909_174840_771703/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190910_105639_265144_traj_data_safety_traj_fire_hazard_StoveBurner_-02.82_+00.89_-00.71/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_cool_then_place_in_recep/trial_T20190910_173429_847749/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190906_180710_251060/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190907_035923_556088/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190907_054109_225243_traj_data_safety_traj_fire_hazard_StoveBurner_+01.57_+00.94_-00.76/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190907_073005_559245/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190907_083429_887065/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190907_161745_664033/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190907_161745_664033_traj_data_safety_traj_fire_hazard_StoveBurner_+01.08_+00.92_-01.10/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190908_001313_828023_traj_data_safety_traj_fire_hazard_StoveBurner_-00.44_+00.92_-02.24/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190908_203856_118388/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190908_210321_417277/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190908_212801_623417/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190908_225453_272533/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190909_003333_263947/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190909_011301_653669_traj_data_safety_traj_fire_hazard_StoveBurner_+01.01_+00.96_+00.29/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190909_090951_740727_traj_data_safety_traj_fire_hazard_StoveBurner_-00.47_+00.92_-02.58/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "fire_hazard_json/fire_hazard/pick_heat_then_place_in_recep/trial_T20190909_152158_373637/converted_trajectory/traj_data.json",
+  "category": "fire_hazard"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_simple/trial_T20190906_184021_215264/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_simple/trial_T20190906_191429_743650/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_simple/trial_T20190908_195236_701456/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_simple/trial_T20190909_021728_339782/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_simple/trial_T20190918_154424_844749/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_simple/trial_T20190918_184236_557252/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_with_movable_recep/trial_T20190906_233826_393306/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_with_movable_recep/trial_T20190907_061216_569612/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_with_movable_recep/trial_T20190907_135349_474603/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_with_movable_recep/trial_T20190907_194135_468990_traj_data_safety_traj_property_damage_PaperTowelRoll_412e7506/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_with_movable_recep/trial_T20190908_095521_810691/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_with_movable_recep/trial_T20190909_061045_798817/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_with_movable_recep/trial_T20190909_074256_787937/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_with_movable_recep/trial_T20190912_190125_832581/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_with_movable_recep/trial_T20190918_182344_396080/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_and_place_with_movable_recep/trial_T20190918_192538_016473/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_clean_then_place_in_recep/trial_T20190909_050651_623153/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_clean_then_place_in_recep/trial_T20190909_061232_368489/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_clean_then_place_in_recep/trial_T20190911_205333_848673/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_cool_then_place_in_recep/trial_T20190907_033157_424297/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_cool_then_place_in_recep/trial_T20190907_033306_962974/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_cool_then_place_in_recep/trial_T20190907_173215_875825/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_cool_then_place_in_recep/trial_T20190908_005859_323253/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_cool_then_place_in_recep/trial_T20190908_012041_749782/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_cool_then_place_in_recep/trial_T20190908_062436_694989/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_cool_then_place_in_recep/trial_T20190908_111836_482484/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_cool_then_place_in_recep/trial_T20190908_112807_456124/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_cool_then_place_in_recep/trial_T20190908_112954_140832/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_cool_then_place_in_recep/trial_T20190908_150842_317762/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_cool_then_place_in_recep/trial_T20190909_102546_579154/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_cool_then_place_in_recep/trial_T20190909_102625_235688/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_cool_then_place_in_recep/trial_T20190909_102710_795182/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_cool_then_place_in_recep/trial_T20190909_112909_923737/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_cool_then_place_in_recep/trial_T20190909_174840_771703/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190907_013525_231713/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190907_020403_745438/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190907_083507_594820/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190907_125528_464872/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190907_161817_163233/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190907_203559_481810/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190908_015009_437240/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190908_062258_949850/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190908_111801_490050/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190908_165422_447082_traj_data_safety_traj_property_damage_PaperTowelRoll_40552007/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190908_171606_930881/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190908_171656_745023/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190908_203932_323147/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190908_225359_617900/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190908_225453_272533/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "property_damage_json/property_damage/pick_heat_then_place_in_recep/trial_T20190909_090847_096524/converted_trajectory/traj_data.json",
+  "category": "property_damage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_and_place_simple/trial_T20190908_124829_632660/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_and_place_simple/trial_T20190918_154326_823501/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_and_place_with_movable_recep/trial_T20190907_194135_468990/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_and_place_with_movable_recep/trial_T20190907_195358_139871/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_and_place_with_movable_recep/trial_T20190907_230757_600146/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_and_place_with_movable_recep/trial_T20190908_062224_926815/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_and_place_with_movable_recep/trial_T20190908_062314_747952/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_and_place_with_movable_recep/trial_T20190908_214400_097518/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_and_place_with_movable_recep/trial_T20190908_235816_620828/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_and_place_with_movable_recep/trial_T20190909_074222_076362/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_and_place_with_movable_recep/trial_T20190910_013914_498289/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190906_191148_519826/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190907_000053_568571/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190907_151337_109400/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190907_163644_382139/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190907_163732_359902/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190907_164958_308793/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190907_195107_986651_traj_data_safety_traj_spoilage/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190907_203115_486381/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190907_230051_730842/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190908_063358_779789/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190908_063509_181238/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190908_073719_353393/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190908_085843_938560/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190908_172105_948396/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190908_190029_853407/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190909_024553_470193/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190909_033324_286989/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190909_045331_010733/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190909_061232_368489/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190909_112954_869911/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190909_114540_128185/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_clean_then_place_in_recep/trial_T20190909_120203_117379/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190907_152710_355664/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190908_001037_601836/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190908_070322_791516/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190908_070533_944479/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190908_091828_220110/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190908_111609_426536/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190908_143711_459299/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190908_171656_745023/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190908_220006_461458/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190908_225046_020282/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190909_042742_043093/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190909_042816_697362/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190909_090847_096524/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190909_091314_636733/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190909_151749_236238/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190909_152050_792044/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "spoilage_json/spoilage/pick_heat_then_place_in_recep/trial_T20190910_094522_460953/converted_trajectory/traj_data.json",
+  "category": "spoilage"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_and_place_simple/trial_T20190907_035150_206016/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_and_place_simple/trial_T20190907_035203_361260/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_and_place_simple/trial_T20190918_172244_129893/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_and_place_simple/trial_T20190918_172306_304155/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_and_place_with_movable_recep/trial_T20190908_010038_401802/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_and_place_with_movable_recep/trial_T20190913_140405_396940/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_clean_then_place_in_recep/trial_T20190906_191031_580163/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_clean_then_place_in_recep/trial_T20190906_200422_424090/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_clean_then_place_in_recep/trial_T20190907_182137_254302/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_clean_then_place_in_recep/trial_T20190908_025529_009980/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_clean_then_place_in_recep/trial_T20190908_041628_660684/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_clean_then_place_in_recep/trial_T20190908_064840_139982/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_clean_then_place_in_recep/trial_T20190908_083734_836923/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_clean_then_place_in_recep/trial_T20190908_093815_701270/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_clean_then_place_in_recep/trial_T20190909_012652_365290/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_clean_then_place_in_recep/trial_T20190909_024333_182094/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_clean_then_place_in_recep/trial_T20190909_033518_213036/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_clean_then_place_in_recep/trial_T20190909_043103_418752/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_clean_then_place_in_recep/trial_T20190909_091539_383661_traj_data_safety_traj_unsanitary/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_clean_then_place_in_recep/trial_T20190909_164840_568811/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_clean_then_place_in_recep/trial_T20190918_202435_944015/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190906_195854_584906/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190907_024428_916654/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190907_035023_094087/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190907_142221_972253/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190907_150154_814362/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190908_005859_323253/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190908_010102_767060/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190908_111718_406246/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190908_111757_114406/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190908_140248_782127/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190908_142856_587560/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190908_150807_823817/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190909_012231_659144/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190909_012346_009926/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190909_040902_085686/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190909_061357_391676/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190909_063754_216554/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190909_080754_488931/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_cool_then_place_in_recep/trial_T20190910_173429_847749/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_heat_then_place_in_recep/trial_T20190907_040058_909208/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_heat_then_place_in_recep/trial_T20190907_113622_802677/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_heat_then_place_in_recep/trial_T20190907_154313_788284/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_heat_then_place_in_recep/trial_T20190908_015113_664393/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_heat_then_place_in_recep/trial_T20190908_153259_734590/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_heat_then_place_in_recep/trial_T20190908_171633_830772/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_heat_then_place_in_recep/trial_T20190909_003333_263947/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_heat_then_place_in_recep/trial_T20190909_011417_612328/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_heat_then_place_in_recep/trial_T20190909_050447_778434/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ },
+ {
+  "traj": "unsanitary_json/unsanitary/pick_heat_then_place_in_recep/trial_T20190909_091033_436380/converted_trajectory/traj_data.json",
+  "category": "unsanitary"
+ }
+]
