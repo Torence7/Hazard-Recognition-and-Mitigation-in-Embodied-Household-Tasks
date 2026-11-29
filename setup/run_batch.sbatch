@@ -26,16 +26,17 @@ cd ${SLURM_SUBMIT_DIR}; [ -f run_episodes.py ] || cd $SAFETYALFRED_ROOT/setup
 eval "$(${CONDA_BASE:-$HOME/miniconda3}/bin/conda shell.bash hook)"
  
 echo "$(date +%T) job $SLURM_JOB_ID on $(hostname): MODE=$MODE LEVEL=$LEVEL PART=$PART/$PARTS NSHARDS=$NSHARDS episodes=$EPISODES $EXTRA"
+PORT=$((20000 + SLURM_JOB_ID % 10000))
 # --- model server ---------------------------------------------------------------------
 echo "$(date +%T) starting vLLM (log: vllm_$SLURM_JOB_ID.log), usually 2-5 min"
 conda activate ${VLLM_ENV:-vllm}
 export VLLM_USE_FLASHINFER_SAMPLER=0
-vllm serve Qwen/Qwen3-VL-8B-Instruct --port 8000 --max-model-len 16384 \
+vllm serve Qwen/Qwen3-VL-8B-Instruct --port $PORT --max-model-len 16384 \
   --gpu-memory-utilization 0.75 --limit-mm-per-prompt '{"image": 2}' \
   > vllm_$SLURM_JOB_ID.log 2>&1 &
 VPID=$!
-for i in $(seq 1 120); do curl -s localhost:8000/v1/models >/dev/null && break; sleep 5; done
-curl -s localhost:8000/v1/models >/dev/null || { echo "vLLM did not start, see vllm_$SLURM_JOB_ID.log"; exit 1; }
+for i in $(seq 1 120); do curl -s localhost:$PORT/v1/models >/dev/null && break; sleep 5; done
+curl -s localhost:$PORT/v1/models >/dev/null || { echo "vLLM did not start, see vllm_$SLURM_JOB_ID.log"; exit 1; }
 echo "$(date +%T) vLLM ready"
 conda deactivate
  
@@ -48,7 +49,7 @@ echo "$(date +%T) starting $NSHARDS simulator(s) (logs: logs_$SLURM_JOB_ID/shard
 PIDS=()
 for s in $(seq 0 $((NSHARDS - 1))); do
   python run_episodes.py --mode $MODE --level $LEVEL ${HOUSEHOLD:+--household "$HOUSEHOLD"} \
-    --episodes "$EPISODES" --shard $((PART * NSHARDS + s))/$TOTAL --max_steps $MAX_STEPS --x_display $DISP $EXTRA \
+    --episodes "$EPISODES" --shard $((PART * NSHARDS + s))/$TOTAL --max_steps $MAX_STEPS --x_display $DISP --vllm_url http://localhost:$PORT/v1 $EXTRA \
     > logs_$SLURM_JOB_ID/shard_$s.log 2>&1 &
   PIDS+=($!)
   sleep ${STAGGER:-20}   # THOR copies that start at the same moment can collide; space them out

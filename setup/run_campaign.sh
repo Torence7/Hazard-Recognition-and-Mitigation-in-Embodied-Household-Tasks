@@ -33,6 +33,8 @@ verify_L2_rep2      verify  2      2      $OLD
 open_L0_588         open    0      2      $BIG
 closed_L0_588       closed  0      2      $BIG
 closed_L2_588       closed  2      2      $BIG
+closed_L3_588       closed  3      2      $BIG
+closed_L4_588       closed  4      2      $BIG
 "
 
 n=0
