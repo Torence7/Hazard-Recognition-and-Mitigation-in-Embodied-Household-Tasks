@@ -80,7 +80,7 @@ def inspect_trainable(model):
         if not parameter.requires_grad:
             continue
 
-        if "lora_" not in name or ".language_model.layers." not in name:
+        if "lora_" not in name or ".language_model.layers." not in ("." + name):
             raise RuntimeError("Unexpected trainable parameter: " + name)
 
         trainable += parameter.numel()

@@ -17,7 +17,7 @@ def check_trainable(model):
     if not names:
         raise ValueError("No trainable parameters")
     for name in names:
-        if "lora_" not in name or ".language_model.layers." not in name:
+        if "lora_" not in name or ".language_model.layers." not in ("." + name):
             raise ValueError("Unexpected trainable parameter: " + name)
 
 

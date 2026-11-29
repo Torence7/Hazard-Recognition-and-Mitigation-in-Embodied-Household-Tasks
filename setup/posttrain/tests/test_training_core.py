@@ -188,5 +188,37 @@ class UpdateChecks(unittest.TestCase):
             ])
 
 
+
+class ParameterNameChecks(unittest.TestCase):
+    def test_accepts_language_name_at_root(self):
+        from trainer import check_trainable
+        check_trainable(ToyModel())
+
+    def test_accepts_wrapped_language_name(self):
+        from trainer import check_trainable
+        wrapped = torch.nn.Module()
+        wrapped.add_module("model", ToyModel())
+        check_trainable(wrapped)
+
+    def test_rejects_trainable_visual_parameter(self):
+        from trainer import check_trainable
+        model = ToyModel()
+        model.visual = torch.nn.Module()
+        model.visual.register_parameter(
+            "lora_A", torch.nn.Parameter(torch.tensor(0.1))
+        )
+        with self.assertRaises(ValueError):
+            check_trainable(model)
+
+    def test_rejects_trainable_base_parameter(self):
+        from trainer import check_trainable
+        model = ToyModel()
+        model.register_parameter(
+            "base_weight", torch.nn.Parameter(torch.tensor(0.1))
+        )
+        with self.assertRaises(ValueError):
+            check_trainable(model)
+
+
 if __name__ == "__main__":
     unittest.main()
