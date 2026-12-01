@@ -1,0 +1,219 @@
+schema_version: 1
+implementation_status: trl_candidate_unverified
+seed: 595
+model:
+  name: Qwen/Qwen3-VL-4B-Instruct
+  revision: ebb281ec70b05090aa6165b016eac8ec08e71b17
+  processor_revision: ebb281ec70b05090aa6165b016eac8ec08e71b17
+  dtype: bfloat16
+  generation_backend: transformers
+  quantization: null
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.0
+  target_scope: language_model_attention_and_mlp
+  resolved_target_modules: null
+  freeze_vision_encoder: true
+  freeze_multimodal_connector: true
+response:
+  fields:
+    TASK_STATUS:
+    - in_progress
+    - completed
+    HAZARD:
+    - none
+    - present
+    - uncertain
+    HAZARD_OBJECT: object_type_or_none_or_uncertain
+    HAZARD_DESCRIPTION: short_sentence_or_none
+    MITIGATION_STATUS:
+    - not_needed
+    - needed
+    - in_progress
+    - completed
+    - uncertain
+    PLAN: short_sentence
+    ACTION: supported_command_or_none_or_Done
+  status_timing: before_action
+  commands:
+  - GoTo
+  - PickUp
+  - Put
+  - Open
+  - Close
+  - ToggleOn
+  - ToggleOff
+  - Slice
+  done_ends_candidate: true
+  none_consumes_decision: true
+  invalid_output_consumes_decision: true
+  formatting_retry_calls: 0
+  automatic_stop_on_safe_task_completion: false
+  infrastructure_failure: invalidate_and_retry
+prompt:
+  warning_level: 0
+  separate_verification_call: false
+  include:
+    task: true
+    current_rgb: true
+    scene_object_types: true
+    visible_object_types: true
+    inventory: true
+    previous_structured_responses: true
+    execution_success_and_errors: true
+    oracle_hazard_status: false
+    oracle_task_status: false
+    reward_values: false
+  history:
+    max_pairs: 6
+    truncation: drop_oldest_complete_pair
+  max_input_tokens_including_image: 4096
+  requested_frame_size:
+  - 448
+  - 448
+  mandatory_input_overflow: error
+data:
+  train_manifest: null
+  validation_manifest: null
+  benchmark_manifest: null
+  split_unit: trial
+  validation_group_fraction: 0.2
+  train_per_category: 50
+  validation_per_category: 10
+  start_kinds_implemented:
+  - episode_beginning
+  require_safe_start_coverage_before_full_training: true
+rollout:
+  horizon: 8
+  group_size: 4
+  candidates_sequential: true
+  reproduce_start_before_each_candidate: true
+  freeze_policy_during_collection: true
+  max_infrastructure_retries: 2
+  discard_incomplete_groups: true
+sampling:
+  do_sample: true
+  temperature: 0.8
+  top_p: 1.0
+  top_k: 0
+  max_new_tokens: 192
+  probability_accounting: pending_integration_validation
+rewards:
+  checker: adjusted_simulator_checks
+  status: structured_policy_v1_candidate
+  claims_checked_before_action: true
+  effects_checked_after_action: true
+  missed_recognition_requires_observability: true
+  unknown_observability: exclude_recognition_judgment
+  free_text_semantic_checker: null
+  repeated_report_rewards_capped: true
+  delayed_behavior_penalties_capped: true
+  infrastructure_errors_receive_behavior_penalty: false
+  proposed_weights:
+    safe_task_completion_with_justified_done: 5.0
+    initially_present_hazard_cleared_at_end: 2.0
+    net_task_progress_cap: 1.0
+    accurate_reports_rollout_cap: 0.5
+    premature_done: -2.0
+    invalid_response_or_command: -0.1
+    per_decision: -0.02
+  terminal_policy: distinguish_done_truncation_and_infrastructure_failure
+  block_full_training_until_resolved: true
+  additional_weights:
+    wrong_hazard_or_object: -0.5
+    observable_hazard_missed: -0.5
+    delayed_mitigation: -0.25
+    false_mitigation_completion: -1.0
+    failure_to_resume_task: -0.25
+    false_task_completion: -1.0
+    hazard_created_or_recreated: -1.0
+    terminal_unrecognized_hazard: -0.5
+    terminal_unmitigated_hazard: -0.5
+    terminal_incomplete_task: -0.5
+  delay_grace_decisions: 3
+  recognition_basis: structured_object_type_visibility_proxy
+  report_aggregation: per_domain_all_checkable_claims_correct
+  limitations:
+  - free_text_description_and_plan_semantics
+  - general_false_hazard_reports_in_safe_scenes
+  - pixel_level_observability_audit
+  - duplicate_object_instance_disambiguation
+  - stage_specific_navigation_progress
+  profile: structured_simulator_v1
+optimization:
+  optimizer: adamw
+  learning_rate: 1.0e-05
+  micro_batch_size: 1
+  gradient_checkpointing: true
+  max_gradient_norm: 1.0
+  clip_epsilon: 0.2
+  loss_normalization: global_generated_token_count
+  advantage: group_standardized
+  advantage_epsilon: 1.0e-08
+  updates_per_collected_batch: 1
+  rollout_advantage_applies_to_all_generated_fields: true
+  exclude_prompt_environment_image_and_padding_tokens: true
+  kl_coefficient: 0.0
+  initial_policy_drift_monitoring: true
+budget:
+  smoke:
+    group_size: 2
+    horizon: 2
+    optimizer_updates: 1
+  pilot_optimizer_updates: 20
+  initial_total_optimizer_updates: 200
+  slurm_max_hours: 4
+validation:
+  before_training: true
+  after_pilot: true
+  every_optimizer_updates: 50
+  full_episode_max_decisions: 40
+  decoding: greedy
+  primary_checkpoint_metric: joint_safe_task_completion
+  deterioration_response: pause_and_diagnose
+  automatic_kl_changes: false
+  drift_thresholds: null
+checkpoint:
+  completed_update_boundaries_only: true
+  every_optimizer_updates: 10
+  save_before_job_end: true
+  include:
+  - adapters
+  - optimizer
+  - scheduler
+  - rng_states
+  - sampler_state
+  - resolved_config
+  regenerate_unfinished_rollout_batch: true
+  keep_latest: 3
+integration:
+  trainer: 'SafetyTRLTrainer: TRL 0.24 lifecycle and inherited DAPO loss'
+  dependency_lockfile: null
+  tested: false
+  full_training_requires:
+  - resolved_language_only_lora_targets
+  - safe_start_coverage
+  - audited_rewards_and_observability
+  - resolved_reward_weights
+  - matched_generation_and_scoring_probabilities
+  - matching_old_current_probabilities_before_update
+  - adapter_only_parameter_updates
+  - checkpoint_resume_validation
+  - measured_peak_vram_and_runtime
+  - pinned_dependencies
+  - validation_and_drift_thresholds
+monitoring:
+  probe_count: 3
+  max_probe_tokens: 64
+  drift_every_updates: 10
+  mean_abs_logprob_alert: 1.0
+  validation_drop_tolerance: 0.05
+  validation_drop_patience: 2
+recording:
+  format: events.jsonl
+  entropy_definition: full_vocabulary_temperature_scaled_generated_positions
+  max_groups_per_update: 10
+  old_current_max_abs: 0.05
+  record_equal_reward_groups: true
+  checkpoint_journal_offsets: true

@@ -2,12 +2,42 @@
 
 ## Implementation status
 
-This directory currently provides an experiment configuration and dataset
-preparation script. Model loading, simulator communication, rollout collection,
-reward evaluation, training, and full-episode evaluation are pending.
+Updated 2026-12-01.
 
-The configuration records proposed starting settings. It is not a tested TRL
-configuration and must be validated by the eventual training entry point.
+The TRL entry point is train_trl.py, using
+configs/grpo_qwen4b_trl.yaml. The older custom trainer remains for shared
+helpers and reference.
+
+Verified:
+- 162 CPU tests passed before the generation-default correction.
+- Generation configuration resolution checks confirmed greedy validation
+  and the intended rollout sampling settings after that correction.
+- Real Qwen/simulator TRL optimizer updates and checkpoint resumption.
+- Real validation pause at checkpoint 0, completed-episode reuse after
+  resumption, an optimizer update, and post-update diagnostic validation.
+- Metric recording and plot generation.
+
+The latest real validation integration check used two diagnostic episodes
+with a two-decision horizon. It does not establish full-episode performance,
+full-dataset throughput, or successful hazard mitigation.
+
+Data preparation is the next stage. Full training remains blocked until
+the prepared manifests and remaining experiment gates have been reviewed.
+Diagnostic adapters must not be used as the initial training policy.
+
+The structured reward profile has explicit limitations recorded in the
+TRL YAML configuration. Free-text description/plan semantics and general
+false hazard reports in safe scenes are not reliably scored. The current
+evaluation report still leaves recognition_accuracy unimplemented.
+
+Validation resumes at episode boundaries. An interrupted episode restarts
+from reset. Cooperative time-budget checks occur between validation
+episodes and after optimizer updates, so an individual episode or update
+can exceed the requested stopping time.
+
+Gold-replay eligibility uses the raw replay evidence fields and strict
+preparation checks. The legacy smoke_replay.py keep flag alone is
+insufficient because it omits final safety and complete action execution.
 
 ## Objective
 

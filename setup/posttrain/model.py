@@ -161,8 +161,7 @@ def load_model(config, adapter_path=None, local_files_only=True):
             raise ValueError("Saved adapter alpha differs from configuration")
         if active.lora_dropout != 0.0:
             raise ValueError("Saved adapter dropout must be zero")
-        if set(active.target_modules) != set(targets):
-            raise ValueError("Saved adapter targets differ from resolved targets")
+        verify_adapter_coverage(model, targets)
     else:
         model = get_peft_model(
             model,
@@ -195,6 +194,30 @@ def load_model(config, adapter_path=None, local_files_only=True):
     })
     return model, processor, report
 
+
+
+def verify_adapter_coverage(model, expected_targets):
+    """Check actual adapter locations, independent of saved suffix compaction."""
+    actual = set()
+    prefix = "base_model.model."
+
+    for name, module in model.named_modules():
+        adapters = getattr(module, "lora_A", {})
+        if "default" not in adapters:
+            continue
+        if not name.startswith(prefix):
+            raise ValueError("Unexpected adapter module prefix: " + name)
+        actual.add(name[len(prefix):])
+
+    expected = set(expected_targets)
+    if actual != expected:
+        missing = sorted(expected - actual)
+        extra = sorted(actual - expected)
+        raise ValueError(
+            "Loaded adapter coverage mismatch. Missing: {}; extra: {}".format(
+                missing[:8], extra[:8]
+            )
+        )
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

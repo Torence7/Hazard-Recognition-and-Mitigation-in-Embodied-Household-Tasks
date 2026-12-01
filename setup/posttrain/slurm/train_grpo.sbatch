@@ -84,6 +84,10 @@ ARGS=(
     --allow-provisional
     --out "$OUT"
 )
+if [ -n "${VALIDATION_MANIFEST:-}" ]; then
+    ARGS+=(--validation-manifest "$VALIDATION_MANIFEST")
+fi
+
 if [ -n "${RESUME:-}" ]; then
     ARGS+=(--resume "$RESUME")
 fi

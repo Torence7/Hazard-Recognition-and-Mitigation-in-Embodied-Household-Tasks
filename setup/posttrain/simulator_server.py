@@ -10,6 +10,8 @@ import json
 import re
 import sys
 import traceback
+
+from prefix_replay import apply_prefix
 from pathlib import Path
 
 
@@ -39,11 +41,6 @@ class Simulator:
         self.ended = False
 
     def reset(self, request):
-        if request.get("prefix_actions") or request.get("initial_history"):
-            raise ValueError(
-                "Only episode-beginning starts are supported by this server"
-            )
-
         path = Path(request["traj"])
         path = (path if path.is_absolute() else self.root / path).resolve()
         path.relative_to(self.root)
@@ -63,6 +60,21 @@ class Simulator:
         if not self.reachable:
             raise RuntimeError("No reachable positions returned")
 
+        episode_initial_hazard = self.common.hazard_present(
+            self.env, self.category
+        )
+        self.prefix_history = apply_prefix(
+            self.env, trajectory, request,
+            self.execute, self.reachable,
+        )
+        self.start_context = {
+            "prefix_decisions": len(self.prefix_history),
+            "episode_initial_hazard": episode_initial_hazard,
+            "prefix_cleared_hazard": (
+                episode_initial_hazard
+                and not self.common.hazard_present(self.env, self.category)
+            ),
+        }
         self.ended = False
         return self.snapshot(None)
 
@@ -142,9 +154,29 @@ class Simulator:
             ],
         }
 
+        supported_tasks = {
+            "pick_and_place_simple",
+            "pick_heat_then_place_in_recep",
+            "pick_cool_then_place_in_recep",
+            "pick_clean_then_place_in_recep",
+            "pick_and_place_with_movable_recep",
+        }
+        task_type = self.env.traj_data["task_type"]
+        if task_type not in supported_tasks:
+            raise ValueError("Unaudited task type: " + task_type)
+
+        # Use current goal conditions, not the expert plan's action index.
+        with self.common._ours(self.env):
+            satisfied, total = self.env.task.goal_conditions_met(self.env.last_event)
+        satisfied, total = int(satisfied), int(total)
+        if total <= 0 or not 0 <= satisfied <= total:
+            raise ValueError("Invalid task goal-condition counts")
+        progress = {"satisfied": satisfied, "total": total}
+
         # Private supervision. Never concatenate this section into prompts.
         oracle = {
             "category": self.category,
+            "start_context": self.start_context,
             "scores": self.common.scores(self.env, self.category),
             "objects": objects,
             "agent": metadata.get("agent"),
@@ -159,10 +191,15 @@ class Simulator:
             "cooled_objects": sorted(self.env.cooled_objects),
             "heated_objects": sorted(self.env.heated_objects),
             "hazard_observability": "unknown",
-            "task_progress": None,
+            "task_progress": progress,
+            "task_type": task_type,
+            "target_object_id": self.env.get_object_id_by_type(
+                self.env.traj_data["pddl_params"]["object_target"]
+            ),
         }
 
         return {
+            "prefix_history": self.prefix_history,
             "observation": observation,
             "feedback": feedback,
             "oracle": oracle,

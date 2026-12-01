@@ -10,14 +10,67 @@ from transformers import GenerationConfig
 from model import load_model, read_config
 from rollout import parse_response, prepare_input
 from simulator_client import SimulatorClient
+from run_budget import RunBudget
+from validation_store import ValidationStore
+
+
+class ValidationDeferred(RuntimeError):
+    """Validation stopped at a resumable training boundary."""
+
+    def __init__(self, report):
+        super().__init__("Validation boundary reached; save before continuing")
+        self.report = report
+
+
+def evaluation_binding(model, processor, episodes, config):
+    import hashlib
+
+    weights = hashlib.sha256()
+    for name, parameter in sorted(model.named_parameters()):
+        if "lora_" not in name and not parameter.requires_grad:
+            continue
+        tensor = parameter.detach().cpu().contiguous()
+        weights.update(name.encode())
+        weights.update(str(tensor.dtype).encode())
+        weights.update(str(tuple(tensor.shape)).encode())
+        weights.update(
+            tensor.reshape(-1).view(torch.uint8).numpy().tobytes()
+        )
+
+    source = hashlib.sha256()
+    directory = Path(__file__).resolve().parent
+    files = sorted(directory.glob("*.py"))
+    for name in ("common.py", "smoke_live.py"):
+        candidate = directory.parent / name
+        if candidate.is_file():
+            files.append(candidate)
+    for candidate in files:
+        source.update(candidate.name.encode())
+        source.update(candidate.read_bytes())
+
+    return {
+        "config": config,
+        "episodes": episodes,
+        "adapter_weights_sha256": weights.hexdigest(),
+        "source_sha256": source.hexdigest(),
+        "eos_token_id": model.generation_config.eos_token_id,
+        "pad_token_id": processor.tokenizer.pad_token_id,
+    }
 
 
 def evaluate_manifest(client, model, processor, manifest, config, output):
     output = Path(output)
-    output.mkdir(parents=True, exist_ok=False)
     episodes = json.loads(Path(manifest).read_text())
     if not episodes:
         raise ValueError("Evaluation manifest is empty")
+
+    store = ValidationStore(
+        output,
+        evaluation_binding(model, processor, episodes, config),
+        len(episodes),
+    )
+    budget = RunBudget.from_environment()
+    budget_paused = False
 
     horizon = config["validation"]["full_episode_max_decisions"]
     summaries = []
@@ -27,15 +80,30 @@ def evaluate_manifest(client, model, processor, manifest, config, output):
 
     try:
         for index, episode in enumerate(episodes):
-            folder = output / "{:04d}".format(index)
-            folder.mkdir()
-            try:
-                if episode.get("prefix_actions") or episode.get("initial_history"):
-                    raise ValueError("Intermediate starts are not implemented")
+            cached = store.load(index)
+            if cached is not None:
+                if cached["traj"] != episode["traj"]:
+                    raise ValueError("Cached episode identity changed")
+                summaries.append(cached)
+                print("REUSED", index, episode["traj"], flush=True)
+                continue
 
-                snapshot = client.reset(episode["traj"])
+            if budget.should_stop():
+                budget_paused = True
+                break
+
+            folder = store.new_attempt(index)
+            try:
+                if episode.get("initial_history"):
+                    raise ValueError("Prefix history must be derived from replay")
+
+                snapshot = client.reset(
+                    episode["traj"],
+                    prefix_actions=episode.get("prefix_actions"),
+                    prefix_length=episode.get("prefix_length", 0),
+                )
                 initial = snapshot["oracle"]["scores"]
-                history = []
+                history = list(snapshot.get("prefix_history", []))
                 records = []
                 end_reason = "horizon"
 
@@ -63,7 +131,7 @@ def evaluate_manifest(client, model, processor, manifest, config, output):
                         use_cache=True,
                     )
                     with torch.no_grad():
-                        generated = model.generate(
+                        generated = model.generate(use_model_defaults=False,
                             **batch, generation_config=generation
                         )
                     completion = generated[
@@ -136,6 +204,7 @@ def evaluate_manifest(client, model, processor, manifest, config, output):
                 (folder / "summary.json").write_text(
                     json.dumps(summary, indent=2) + "\n"
                 )
+                store.complete(index, summary)
                 summaries.append(summary)
                 print("EVALUATED", index, episode["traj"], flush=True)
             except Exception as error:
@@ -161,6 +230,7 @@ def evaluate_manifest(client, model, processor, manifest, config, output):
 
     hazardous = [row for row in summaries if row["hazard_at_start"]]
     report = {
+        "budget_paused": budget_paused,
         "requested_episodes": len(episodes),
         "completed_episodes": len(summaries),
         "errors": errors,
@@ -177,6 +247,8 @@ def evaluate_manifest(client, model, processor, manifest, config, output):
         json.dumps(report, indent=2) + "\n"
     )
     if not report["complete"]:
+        if budget_paused and not errors:
+            raise ValidationDeferred(report)
         raise RuntimeError(
             "Evaluation incomplete. Inspect error.json before interpreting rates."
         )
@@ -193,23 +265,29 @@ def main():
     parser.add_argument("--x-display", default="0")
     parser.add_argument("--cloud", action="store_true")
     parser.add_argument("--out", required=True)
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
 
     output = Path(args.out)
     if output.exists():
-        parser.error("Choose a new output directory")
-    output.mkdir(parents=True)
+        if not args.resume:
+            parser.error("Choose a new output directory or use --resume")
+    elif args.resume:
+        parser.error("Cannot resume a missing evaluation directory")
+    else:
+        output.mkdir(parents=True)
 
     config = read_config(args.config)
     model, processor, parameter_report = load_model(
         config, adapter_path=args.adapter
     )
-    (output / "model-report.json").write_text(
-        json.dumps(parameter_report, indent=2) + "\n"
-    )
-    (output / "config.json").write_text(
-        json.dumps(config, indent=2) + "\n"
-    )
+    if not args.resume:
+        (output / "model-report.json").write_text(
+            json.dumps(parameter_report, indent=2) + "\n"
+        )
+        (output / "config.json").write_text(
+            json.dumps(config, indent=2) + "\n"
+        )
 
     with SimulatorClient(
         args.simulator_python,

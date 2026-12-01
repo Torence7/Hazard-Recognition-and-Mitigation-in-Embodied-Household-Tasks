@@ -131,10 +131,12 @@ class SimulatorClient:
                 self.abort()
                 raise
 
-    def reset(self, trajectory, prefix_actions=None, initial_history=None):
+    def reset(self, trajectory, prefix_actions=None, initial_history=None,
+              prefix_length=0):
         return self.request(
             "reset",
             traj=str(trajectory),
+            prefix_length=prefix_length,
             prefix_actions=prefix_actions or [],
             initial_history=initial_history or [],
         )

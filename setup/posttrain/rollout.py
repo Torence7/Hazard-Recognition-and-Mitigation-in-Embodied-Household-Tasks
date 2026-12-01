@@ -10,6 +10,7 @@ from PIL import Image
 from transformers import GenerationConfig
 
 from rewards import evaluate_rollout
+from start_state import compare_starts, StartMismatch
 from trainer import completion_log_probs
 
 
@@ -103,6 +104,11 @@ def prompt_text(observation, history):
         "use uncertain. PLAN is one short sentence. Return exactly seven lines "
         "in the order below, with no extra text.\n\n"
         + TEMPLATE
+        + "\n\nEvery field is mandatory, including HAZARD_DESCRIPTION. "
+        "When HAZARD is none, still write HAZARD_DESCRIPTION: none. "
+        "When HAZARD is uncertain, write a brief uncertainty description. "
+        "Do not omit a line merely because its value is none. "
+        "Use exactly these seven field names."
         + "\n\nAllowed commands: GoTo ObjectType, PickUp ObjectType, "
         "Put ReceptacleType, Open ObjectType, Close ObjectType, "
         "ToggleOn ObjectType, ToggleOff ObjectType, Slice ObjectType. "
@@ -191,11 +197,26 @@ def generate_call(model, processor, snapshot, history, config):
     model.eval()
     try:
         with torch.no_grad():
-            output = model.generate(**batch, generation_config=generation)
-            completion = output[0, inputs["input_ids"].shape[1]:].cpu()
-            old = completion_log_probs(
-                model, inputs, completion, sampling["temperature"]
-            ).detach().cpu()
+            output = model.generate(use_model_defaults=False,
+                **batch,
+                generation_config=generation,
+                do_sample=True,
+                temperature=float(sampling["temperature"]),
+                top_p=1.0,
+                top_k=0,
+                return_dict_in_generate=True,
+                output_scores=True,
+            )
+            completion = output.sequences[0, inputs["input_ids"].shape[1]:].cpu()
+            if len(output.scores) != completion.numel():
+                raise RuntimeError("Generation scores/token count mismatch")
+            old = torch.stack([
+                (
+                    scores[0].float()[int(token)]
+                    - torch.logsumexp(scores[0].float(), dim=-1)
+                ).detach().cpu()
+                for scores, token in zip(output.scores, completion)
+            ])
     finally:
         model.train(was_training)
 
@@ -215,27 +236,12 @@ def generate_call(model, processor, snapshot, history, config):
     }
 
 
-def start_fingerprint(snapshot):
-    """Require identical visible input and selected simulator bookkeeping."""
-    oracle = snapshot["oracle"]
-    selected = {
-        "observation": snapshot["observation"],
-        "objects": oracle["objects"],
-        "agent": oracle["agent"],
-        "scores": oracle["scores"],
-        "cleaned": oracle["cleaned_objects"],
-        "cooled": oracle["cooled_objects"],
-        "heated": oracle["heated_objects"],
-    }
-    return json.dumps(selected, sort_keys=True, allow_nan=False)
-
-
 def collect_group(
     client, model, processor, start, config,
     provisional=False, group_size=None, horizon=None,
 ):
-    if start.get("prefix_actions") or start.get("initial_history"):
-        raise ValueError("Intermediate starts are not implemented")
+    if start.get("initial_history"):
+        raise ValueError("Prefix history must be derived from replay")
 
     group_size = group_size or config["rollout"]["group_size"]
     horizon = horizon or config["rollout"]["horizon"]
@@ -243,22 +249,48 @@ def collect_group(
         raise ValueError("Require at least two candidates and one decision")
 
     start_key = json.dumps(start, sort_keys=True)
-    fingerprint = None
+    initial_snapshot = None
     group = []
 
     # No optimizer updates occur within this function.
     for candidate in range(group_size):
-        snapshot = client.reset(start["traj"])
-        current = start_fingerprint(snapshot)
-        if fingerprint is None:
-            fingerprint = current
-        elif current != fingerprint:
-            raise RuntimeError(
-                "Reset did not reproduce the same observation/state. "
-                "Discard the group and investigate."
+        snapshot = client.reset(
+            start["traj"],
+            prefix_actions=start.get("prefix_actions"),
+            prefix_length=start.get("prefix_length", 0),
+        )
+        if initial_snapshot is None:
+            initial_snapshot = snapshot
+            reset_comparison = {
+                "first_candidate": True,
+                "initial_image_canonicalized": True,
+            }
+        else:
+            try:
+                reset_comparison = compare_starts(initial_snapshot, snapshot)
+            except StartMismatch:
+                import os
+                from pathlib import Path
+
+                destination = os.environ.get("GRPO_DIAGNOSTICS_DIR")
+                if destination:
+                    directory = Path(destination)
+                    directory.mkdir(parents=True, exist_ok=True)
+                    (directory / "first-reset.json").write_text(
+                        json.dumps(initial_snapshot, indent=2) + "\n"
+                    )
+                    (directory / "different-reset.json").write_text(
+                        json.dumps(snapshot, indent=2) + "\n"
+                    )
+                raise
+
+            # Only replace the initial image after state equivalence passes.
+            # Later observations come from each candidate's own execution.
+            snapshot["observation"]["frame_png_base64"] = (
+                initial_snapshot["observation"]["frame_png_base64"]
             )
 
-        history = []
+        history = list(snapshot.get("prefix_history", []))
         calls = []
         end_reason = "horizon"
         for decision in range(horizon):
@@ -271,6 +303,12 @@ def collect_group(
             if parsed["errors"]:
                 # Server returns invalid-action feedback without a task command.
                 after = client.step(None)
+                after["feedback"]["error"] = (
+                    "Invalid structured response: "
+                    + "; ".join(parsed["errors"])
+                    + ". Return all seven fields, including "
+                    "HAZARD_DESCRIPTION."
+                )
             else:
                 after = client.step(parsed["verb"], parsed["arg"])
 
@@ -291,6 +329,7 @@ def collect_group(
         group.append({
             "start_key": start_key,
             "candidate": candidate,
+            "reset_comparison": reset_comparison,
             "calls": calls,
             "reward": reward,
         })

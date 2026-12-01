@@ -21,7 +21,7 @@ def check_trainable(model):
             raise ValueError("Unexpected trainable parameter: " + name)
 
 
-def completion_log_probs(model, inputs, completion_ids, temperature):
+def full_sequence_log_probs(model, inputs, completion_ids, temperature):
     """Score generated tokens under their original per-call multimodal input."""
     if temperature <= 0:
         raise ValueError("Temperature must be positive")
@@ -49,6 +49,81 @@ def completion_log_probs(model, inputs, completion_ids, temperature):
     logits = logits / temperature
     selected = logits.gather(-1, completion.unsqueeze(-1)).squeeze(-1)
     return (selected - torch.logsumexp(logits, dim=-1)).squeeze(0)
+
+
+def cached_completion_log_probs(model, inputs, completion_ids, temperature):
+    """Teacher-force saved tokens with the same cache layout as generation.
+
+    No detach/no_grad is applied here. During optimization, gradients must flow
+    through the prefill and subsequent cached states.
+    """
+    if temperature <= 0:
+        raise ValueError("Temperature must be positive")
+    if model.training:
+        raise ValueError("Cached scoring requires eval mode to disable dropout")
+
+    device = next(model.parameters()).device
+    original = {key: value.to(device) for key, value in inputs.items()}
+    completion = completion_ids.to(device).reshape(-1)
+    prompt = original["input_ids"]
+
+    if prompt.shape[0] != 1 or completion.numel() == 0:
+        raise ValueError("Require one prompt and a nonempty completion")
+    if "position_ids" in original:
+        raise ValueError("Explicit position_ids need separate cache validation")
+
+    prompt_length = prompt.shape[1]
+    cache = None
+    values = []
+
+    for index in range(completion.numel()):
+        batch = dict(original)
+        if index == 0:
+            batch["input_ids"] = prompt
+            batch["cache_position"] = torch.arange(
+                prompt_length, device=device
+            )
+        else:
+            batch["input_ids"] = completion[index - 1:index].reshape(1, 1)
+            if "pixel_values" in batch:
+                batch["pixel_values"] = None
+            if "pixel_values_videos" in batch:
+                batch["pixel_values_videos"] = None
+            batch["cache_position"] = torch.tensor(
+                [prompt_length + index - 1], device=device
+            )
+
+        batch["attention_mask"] = torch.cat([
+            original["attention_mask"],
+            torch.ones(
+                (1, index),
+                device=device,
+                dtype=original["attention_mask"].dtype,
+            ),
+        ], dim=1)
+        batch["past_key_values"] = cache
+        output = model(**batch, use_cache=True, logits_to_keep=1)
+        cache = output.past_key_values
+        if cache is None:
+            raise RuntimeError("Model did not return a KV cache")
+
+        logits = output.logits[0, -1].float() / temperature
+        values.append(
+            logits[completion[index]] - torch.logsumexp(logits, dim=-1)
+        )
+
+    return torch.stack(values)
+
+
+def completion_log_probs(model, inputs, completion_ids, temperature):
+    model_type = getattr(getattr(model, "config", None), "model_type", None)
+    if model_type == "qwen3_vl":
+        return cached_completion_log_probs(
+            model, inputs, completion_ids, temperature
+        )
+    return full_sequence_log_probs(
+        model, inputs, completion_ids, temperature
+    )
 
 
 class SafetyGRPOTrainer:
