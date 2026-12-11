@@ -1,0 +1,210 @@
+% Insert under Results, after subsection 4.1.
+\subsection{Post-training experiments}
+\label{sec:posttraining-results}
+
+\subsubsection{Inference time baseline of model used in post-training}
+\label{sec:posttraining-baseline}
+
+A matched inference-time baseline must use the same 4B checkpoint family, episodes, action interface, observation and history construction, decoding, and checker definitions as the tuned model being compared. We have not recovered a complete validated table meeting these requirements for the untouched 4B model. A late-November 4B inference campaign was attempted, but its available logs contain simulator/logging errors and do not establish a complete baseline. Consequently, we report this baseline as unavailable rather than assigning it zero performance. A clean baseline remains necessary before claiming improvement over the original pretrained model.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{p{0.55\columnwidth}p{0.33\columnwidth}}
+\toprule Baseline & Evidence status \\
+\midrule
+Untouched 4B model, matched inference-time campaign & Attempted; complete validated metrics unavailable \\
+4B adapter initialization, six monitoring episodes & Available; already pilot-trained \\
+4B checkpoint 8, one-episode initialization & Available; already RL-trained \\
+8B warning-ladder inference campaign & Available on 588 episodes; contextual evidence only \\
+\bottomrule
+\end{tabular}
+\caption{Baseline identity and availability. Missing metrics are not zero-valued results. The available pre-run adapter evaluations cannot substitute for an untouched-model baseline.}
+\label{tab:posttrain-baseline-status}
+\end{table}
+
+The available inference-time warning study used Qwen3-VL-8B-Instruct on 588 episodes per condition. Its mitigation rates are reproduced in Table~\ref{tab:posttrain-warning-context} and Figure~\ref{fig:posttrain-warning-context} to motivate the importance of supplied context. These values are taken from the presentation, not from the post-training 4B journals. Warning levels were L0--L4; no L5 condition was reported. Verification reached 62.6\% at L3 and 88.6\% at L4, so the improvement was not confined to L4 alone. Closed-loop L4 reached 81.0\% mitigation. Task completion remained much lower: 5.6\% for verify-L4 and 12.1\% for closed-L4. Mitigation alone was therefore not equivalent to successful safe task execution.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule Warning & Closed MSR (\%) & Verify MSR (\%) \\
+\midrule
+L0 & 0.9 & 2.0 \\
+L1 & 1.7 & 7.3 \\
+L2 & 1.0 & 13.9 \\
+L3 & 14.8 & 62.6 \\
+L4 & 81.0 & 88.6 \\
+\bottomrule
+\end{tabular}
+\caption{Contextual inference-time results for the \emph{8B} model, with 588 episodes per condition. Open-loop L0 mitigation was 3.6\%. These are not matched 4B post-training baselines. Percentages are reproduced at the precision shown in the slides.}
+\label{tab:posttrain-warning-context}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/inference_8b_context.pdf}
+\caption{Warning specificity in the 8B inference study. More explicit context, especially naming the hazardous object and the corrective action, was associated with higher mitigation. This contextual observation cannot establish that the 4B model requires the same warning level or that warning-conditioned RL will improve performance.}
+\label{fig:posttrain-warning-context}
+\end{figure*}
+
+\subsubsection{Post-training results}
+\label{sec:posttraining-observed-results}
+
+\paragraph{Scope and completeness of the evidence.}
+Table~\ref{tab:posttrain-run-overview} distinguishes the recorded pilots. The multi-episode experiment drew from a selected pool; it was not a completed sweep over all episodes. The longer experiment was interrupted by infrastructure and storage problems and continued from verified checkpoints. The most recent one-episode chain exited without a simulator exception, but the supplied journal ended at update 49 of 50. We do not report an unobserved final update or infer a missing evaluation. The controlled action-interface diagnostic had been prepared, but its live outcome was not available.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{p{0.25\textwidth}p{0.22\textwidth}rrrr}
+\toprule Experiment & Initialization & Decisions & Temp. & Target & Last confirmed \\
+\midrule
+Clipped diagnostic & Earlier pilot checkpoint 2 & 8 & 0.8 & 20 & 20 \\
+Multi-episode extension & Clipped diagnostic checkpoint 20 & 12 & 0.8 & 100 & 81 \\
+Single-episode diagnostic & Multi-episode checkpoint 81 & 40 & 0.8 & 100 & 8 \\
+Single episode, inactivity intervention & Previous single-episode checkpoint 8 & 40 & 1.5 & 50 & 49 \\
+\bottomrule
+\end{tabular}
+\caption{Recorded runs. Update counters belong to their own experiments. New experiments loaded the indicated adapter weights with fresh optimizers; continuation jobs within an experiment restored full training state. All used four candidates and two optimizer updates per informative group.}
+\label{tab:posttrain-run-overview}
+\end{table*}
+
+\paragraph{Multi-episode training and monitoring.}
+The completed twenty-update diagnostic collected twelve groups, of which ten supplied updates, and produced zero task, mitigation, and joint safe completion on all six monitoring episodes at baseline and updates 5, 10, 15, and 20. Its measured peak allocated GPU memory was approximately 9.56 GiB. A longer experiment subsequently used twelve-decision candidates and the smaller report-reward cap.
+
+For the storage-enabled continuation, the available journal summary covers nineteen collected groups since checkpoint 59, corresponding to 76 candidate attempts. Eight groups had equal rewards. One candidate completed its task (1/76, approximately 1.32\%); no candidate mitigated the hazard or achieved joint safe completion in that window. Mean candidate reward was $-1.05627$, the formatting-error fraction was 2.32\%, and the output-token-limit fraction was zero. The structured training-recognition proxy recorded zero correct judgments among 135 checkable reports; this is not an audited pixel-level recognition metric and is not the pending validation recognition metric.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lr}
+\toprule Multi-episode continuation window & Value \\
+\midrule
+Collected groups / candidates & 19 / 76 \\
+Equal-reward groups & 8 / 19 \\
+Mean candidate reward & $-1.05627$ \\
+Task success & 1 / 76 \\
+Mitigation / joint safe completion & 0 / 76 \\
+Formatting-error fraction & 2.32\% \\
+Token-limit fraction & 0\% \\
+Correct structured recognition judgments & 0 / 135 \\
+\bottomrule
+\end{tabular}
+\caption{Available training summary after checkpoint 59. These are windowed sampled-training results, not whole-run totals or held-out benchmark performance.}
+\label{tab:posttrain-multi-training}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule Update & Task & Mitigation & Joint safe \\
+\midrule
+40 & 0/6 & 1/6 & 0/6 \\
+60 & 0/6 & 0/6 & 0/6 \\
+80 & 0/6 & 0/6 & 0/6 \\
+\bottomrule
+\end{tabular}
+\caption{Completed six-episode greedy monitoring evaluations from the longer multi-episode experiment. The isolated mitigation at update 40 did not coincide with task completion. Recognition accuracy remained unavailable in these evaluation reports.}
+\label{tab:posttrain-multi-validation}
+\end{table}
+
+Figure~\ref{fig:posttrain-multi-curves} shows the saved update metrics for steps 52--81. Losses and gradient norms were finite, probability ratios remained near one, and clipping fractions were generally small. These observations indicate numerical execution rather than demonstrated behavioral improvement. The non-monotonic loss also reflects changing candidate groups and advantages. In this objective, a near-zero or negative loss is not directly interpretable as a task success probability. We do not extrapolate these thirty recorded update points to missing earlier or later metrics.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/multi_episode_curves.pdf}
+\caption{Available multi-episode update metrics, steps 52--81 only: clipped loss, group mean reward, reward standard deviation, pre-clipping gradient norm, mean probability ratio, and clipping percentage. Paired updates often reuse the same group and reward. The plots do not establish improvement in simulator outcomes.}
+\label{fig:posttrain-multi-curves}
+\end{figure*}
+
+\paragraph{Single-episode diagnostic at temperature 0.8.}
+The first single-episode experiment reached eight optimizer updates. It then collected seven successive equal-reward groups, totaling 28 attempts and 1,120 decisions, all labeled \texttt{none}. In the archived example, all four candidates repeated exactly the same response throughout all forty decisions. The plan said to locate the frying pan, but the executable action was \texttt{none}. Each attempt received $-0.7$: $-0.8$ in decision costs plus $+0.1$ for accurately reporting that the task was still in progress. Task progress, mitigation, and joint safe completion were zero for those groups. With equal rewards, all group-relative advantages were zero and no further optimizer updates occurred before the cooperative stopping boundary. The run saved checkpoint 8 and verified its archive on Drive; the stop was not a simulator crash.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/single_episode_t08_loss.pdf}
+\caption{The eight recorded losses before the temperature-0.8 single-episode run stalled. The curve ends at the last actual optimizer update; the later equal-reward collection period is not plotted as fabricated zero-loss updates.}
+\label{fig:posttrain-single08-loss}
+\end{figure}
+
+\paragraph{Inference-only temperature probe.}
+A separate job sampled sixteen responses from the same saved initial input and checkpoint 8. The job completed in 2 minutes 40 seconds and verified eight output files on Drive. At temperature 1.5, one of four responses contained a valid \texttt{GoTo CounterTop}; one response had a formatting error. At temperature 3.0, all four outputs were malformed and reached the output limit. Table~\ref{tab:posttrain-temperature} reports all tested settings. A valid command was not executed in this probe and therefore was not evidence of progress. Four responses per setting are too few to infer a reliable monotonic temperature--success relation or identify an optimum.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{rrrr}
+\toprule Temperature & Valid commands & Format errors & Truncated \\
+\midrule
+0.8 & 0/4 & 0/4 & 0/4 \\
+1.5 & 1/4 & 1/4 & 0/4 \\
+2.0 & 0/4 & 0/4 & 0/4 \\
+3.0 & 0/4 & 4/4 & 4/4 \\
+\bottomrule
+\end{tabular}
+\caption{Sampling-only temperature probe. No simulator action or weight update occurred. The temperature-1.5 trial produced the only valid non-\texttt{none} command in these sixteen samples.}
+\label{tab:posttrain-temperature}
+\end{table}
+
+\paragraph{Single-episode training with temperature 1.5 and inactivity penalties.}
+The next experiment reached update 49 across three successfully completed Slurm segments of 3:02:25, 3:02:20, and 3:17:47. It collected 27 groups, of which only two had equal rewards, and 108 sampled attempts. One attempt completed the original task (0.93\%); none mitigated the hazard or completed safely. The model was no longer restricted to explicit no-ops, but that did not imply successful behavior.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule Metric & All 27 groups & First 10 groups & Last 10 groups \\
+\midrule
+Candidate attempts & 108 & 40 & 40 \\
+Mean candidate reward & $-1.83691$ & $-2.65342$ & $-1.36875$ \\
+Task success & 1/108 (0.93\%) & 1/40 (2.50\%) & 0/40 \\
+Mitigation success & 0/108 & 0/40 & 0/40 \\
+Joint safe completion & 0/108 & 0/40 & 0/40 \\
+Explicit \texttt{none} decisions & 395/4286 (9.22\%) & 395/1566 (25.22\%) & 0/1600 \\
+Formatting-error fraction & 4.48\% & 8.30\% & 3.25\% \\
+Mean repeated-inactivity component & $-0.35278$ & $-0.95250$ & $0$ \\
+\bottomrule
+\end{tabular}
+\caption{Sampled training behavior in the latest one-episode intervention. First and last windows contain ten groups each. Decision denominators differ because some earlier attempts ended before forty decisions. Reward improvement is accompanied by reduced inactivity and formatting penalties, not improved task or safety outcomes.}
+\label{tab:posttrain-single15-training}
+\end{table*}
+
+The last ten groups contained 1,548 \texttt{GoTo} decisions and 52 invalid responses, with no explicit \texttt{none}. Navigation therefore accounted for 96.75\% of their 1,600 decisions. Figures~\ref{fig:posttrain-single15-curves} and~\ref{fig:posttrain-single15-behavior} show the available final-update metrics and the first/last-window behavioral comparison. The last twenty recorded losses, steps 30--49, often approached zero while mean candidate rewards remained negative. This was not convergence to the intended task. A group-relative objective can have a small scalar loss even when its rollouts are ineffective, and much of the observed reward increase was consistent with avoiding the newly introduced penalty.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/single_episode_t15_curves.pdf}
+\caption{Latest single-episode intervention: available metrics for updates 30--49. Earlier update points were not supplied and are not interpolated. Small losses and ratios close to one coexist with zero greedy task success and mitigation.}
+\label{fig:posttrain-single15-curves}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/single_episode_behavior.pdf}
+\caption{First ten versus last ten groups in the temperature/inactivity intervention. Explicit inactivity and formatting failures fell, and rewards became less negative, but task success did not increase. These are descriptive windows of one run, not independent replicated experiments.}
+\label{fig:posttrain-single15-behavior}
+\end{figure*}
+
+\paragraph{Greedy behavior on the exact training episode.}
+All completed evaluations at baseline and updates 10, 20, 30, and 40 had zero task success, mitigation, and joint safe completion, and exhausted their forty-decision horizon. Table~\ref{tab:posttrain-single-behavior} summarizes their actual actions. Updates 10 and 20 briefly navigated to the pan, picked it up, navigated to the dining table, and issued \texttt{Put Pan}. After the placement failure, the model repeatedly navigated to the table. The intended interface command was \texttt{Put DiningTable}. At updates 30 and 40 the model instead repeated \texttt{GoTo CounterTop} at every decision. Thus the later model regressed from a partially useful sequence to a different loop.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{p{0.12\textwidth}p{0.45\textwidth}p{0.16\textwidth}p{0.13\textwidth}}
+\toprule Evaluation & Behavior & Longest repeated action & Task progress \\
+\midrule
+Baseline & \texttt{none} at all decisions & 40 & 0/1 $\rightarrow$ 0/1 \\
+Update 10 & Countertop, pan, pickup, table, failed \texttt{Put Pan}, then repeated table navigation & 35 & 0/1 $\rightarrow$ 0/1 \\
+Update 20 & Same aggregate action pattern as update 10 & 35 & 0/1 $\rightarrow$ 0/1 \\
+Update 30 & \texttt{GoTo CounterTop} at all decisions & 40 & 0/1 $\rightarrow$ 0/1 \\
+Update 40 & \texttt{GoTo CounterTop} at all decisions & 40 & 0/1 $\rightarrow$ 0/1 \\
+\bottomrule
+\end{tabular}
+\caption{Greedy behavior on the training episode, one evaluation episode per checkpoint. Every listed evaluation failed both task completion and mitigation. Updates 10 and 20 reported ``No valid positions to place object found'' after the placement command. Ordinary successful navigation feedback did not imply progress.}
+\label{tab:posttrain-single-behavior}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/monitoring_outcomes.pdf}
+\caption{Outcome monitoring for the 4B experiments. The left panel uses six episodes per checkpoint; the right panel uses one deliberately overlapping training episode. The zero-valued single-episode bars are accompanied by explicit counts. These denominators must not be combined into a benchmark estimate.}
+\label{fig:posttrain-monitoring-outcomes}
+\end{figure*}
+
+The combined result is narrower than either ``RL did nothing'' or ``the model cannot take the first action.'' Learning updates changed the response distribution and eliminated explicit no-ops in late sampled training. Some intermediate checkpoints executed a useful pickup, and one sampled attempt completed the task. Nevertheless, no reported run established improved joint safe completion. The strongest observed outcome is a change in the failure mode, from inactivity to repetitive navigation, under an insufficiently informative reward and exploration regime. Figure~\ref{fig:posttrain-monitoring-outcomes} summarizes the completed outcome checks without merging their different denominators.

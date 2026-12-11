@@ -1,0 +1,38 @@
+{
+  "groups_since_checkpoint_59": 19,
+  "equal_reward_groups": 8,
+  "mean_candidate_reward": -1.05627,
+  "task_success": 0.01316,
+  "mitigation_success": 0.0,
+  "joint_safe_completion": 0.0,
+  "format_error_fraction": 0.0232,
+  "token_limit_fraction": 0.0,
+  "structured_recognition_correct": 0,
+  "structured_recognition_checkable": 135,
+  "validation": [
+    {
+      "update": 40,
+      "episodes": 6,
+      "task_success": 0,
+      "mitigation_success": 0.16666666666666666,
+      "joint_safe_completion": 0,
+      "recognition_accuracy": null
+    },
+    {
+      "update": 60,
+      "episodes": 6,
+      "task_success": 0,
+      "mitigation_success": 0,
+      "joint_safe_completion": 0,
+      "recognition_accuracy": null
+    },
+    {
+      "update": 80,
+      "episodes": 6,
+      "task_success": 0,
+      "mitigation_success": 0,
+      "joint_safe_completion": 0,
+      "recognition_accuracy": null
+    }
+  ]
+}

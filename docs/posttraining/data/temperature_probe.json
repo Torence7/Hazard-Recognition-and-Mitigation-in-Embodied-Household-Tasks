@@ -1,0 +1,31 @@
+{
+  "checkpoint": "single-episode checkpoint-8",
+  "samples_per_temperature": 4,
+  "source": "job 483561 summary supplied in conversation",
+  "results": [
+    {
+      "temperature": 0.8,
+      "valid_commands": 0,
+      "format_errors": 0,
+      "truncated": 0
+    },
+    {
+      "temperature": 1.5,
+      "valid_commands": 1,
+      "format_errors": 1,
+      "truncated": 0
+    },
+    {
+      "temperature": 2.0,
+      "valid_commands": 0,
+      "format_errors": 0,
+      "truncated": 0
+    },
+    {
+      "temperature": 3.0,
+      "valid_commands": 0,
+      "format_errors": 4,
+      "truncated": 4
+    }
+  ]
+}

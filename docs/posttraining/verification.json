@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-11",
+  "tests_run": 168,
+  "failures": 0,
+  "errors": 0,
+  "skipped_tests": 0,
+  "modules_not_run": [
+    {
+      "module": "test_checkpoint_resume.py",
+      "missing_dependency": "torch"
+    },
+    {
+      "module": "test_monitoring.py",
+      "missing_dependency": "torch"
+    },
+    {
+      "module": "test_prompt_history.py",
+      "missing_dependency": "torch"
+    },
+    {
+      "module": "test_training_core.py",
+      "missing_dependency": "torch"
+    },
+    {
+      "module": "test_trl_objective.py",
+      "missing_dependency": "torch"
+    },
+    {
+      "module": "test_validation_resume.py",
+      "missing_dependency": "torch"
+    }
+  ],
+  "gpu_simulator_or_drive_integration_executed": false,
+  "note": "Historical counts in the report are separate from this local CPU verification.",
+  "python_syntax_files": 68,
+  "bash_syntax": "passed for all checked-in .sbatch scripts",
+  "report_pdf": "compiled; visually reviewed; no overfull boxes after table correction",
+  "source_scope": "public snapshot with account-specific scripts/paths removed",
+  "private_marker_scan": "passed"
+}

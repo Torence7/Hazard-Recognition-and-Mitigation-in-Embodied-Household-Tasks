@@ -426,3 +426,17 @@ The script runs four versions in one go: {with GoTo, without GoTo} × {strict no
 ## 5. Notes on paths
 
 The evaluation scripts contain hard-coded paths under `/nfs/turbo/coe-chaijy-unreplicated/josuetf/…` (the cluster they were originally run on) for `pairs.txt`, model checkpoints, and output directories. Edit these to match your environment before running. The inference scripts read paths from CLI flags, so they are portable as-is.
+
+
+## Post-training experiments and report additions
+
+The project-specific [post-training pipeline](setup/posttrain/README.md) uses
+Qwen3-VL-4B-Instruct with language-only LoRA and simulator-scored group-relative
+updates. Its README explains source files, inputs, rewards, launchers, recovery,
+checkpoint retention, and direct verified Drive archiving.
+
+[Report additions and evidence](docs/posttraining/README.md) provide the
+implementation history, scoped negative results, editable LaTeX sections,
+reproducible charts, baseline launch instructions, and verification limits.
+The inference-time warning study used the 8B model and is kept distinct from
+these 4B post-training pilots.

@@ -1,0 +1,176 @@
+% Insert after the seventh subsection of Methodology.
+\subsection{Implementation of post-training}
+\label{sec:posttraining-implementation}
+
+We implemented an exploratory reinforcement-learning pipeline to investigate whether experience from the live simulator could improve autonomous hazard handling. The intended behavior was to recognize a hazard, interrupt the original household task when necessary, mitigate the hazard, verify the resulting state, resume the task, and finish safely. This experiment used \texttt{Qwen/Qwen3-VL-4B-Instruct}; the inference-time warning-ladder study used Qwen3-VL-8B-Instruct. They are different model sizes and must not be treated as a matched before--after comparison. Our post-training experiments were diagnostic pilots, including an explicitly overlapping single-episode memorization test, rather than a completed benchmark-scale training and evaluation study.
+
+\subsubsection{Design choices}
+\label{sec:posttraining-design}
+
+\paragraph{Learning from executed attempts.}
+We chose group-relative policy optimization (GRPO; \citealp{posttrain_shao2024deepseekmath}) because the simulator could score alternative attempts without requiring a manually written response for every observation. A group consisted of four independently generated candidate continuations of the same task from a reproduced starting situation. Each candidate contained multiple observation--response--action decisions. Rewards were assigned after execution, and the group supplied a relative preference among its own candidates. The recorded expert plan was used to validate data eligibility and inspect solvability; it was not presented as the action target during the RL updates. We did not carry out a task-specific supervised fine-tuning stage, a DPO stage, or an additional model-based critic training stage.
+
+\paragraph{Model size and parameter-efficient adaptation.}
+We selected the 4B instruction-tuned model to make a multimodal policy, gradient computation, and a live simulator feasible on one NVIDIA A40. The model and processor were pinned to revision \texttt{ebb281ec70b05090aa6165b016eac8ec08e71b17}. We used LoRA \citep{posttrain_hu2022lora} with rank 16, scaling parameter 32, and zero dropout. Adapters were inserted into language-decoder attention and MLP linear layers; the base weights, vision encoder, and multimodal connector remained frozen. Freezing the visual components reduced optimization cost and limited the experiment to learning language-side decisions from existing visual representations. This was a resource and scope choice, not evidence that visual adaptation would be unnecessary. The base model used BF16 without quantization; the experiment report separately recorded the resolved adapter targets and trainable parameters.
+
+\paragraph{Separate model and simulator environments.}
+The simulator depended on SafetyALFRED's Python 3.7 environment and AI2-THOR 5.0, whereas the training stack used Python 3.11. We preserved the working simulator environment and launched it as a subprocess, exchanging newline-delimited JSON requests and responses. Supported operations included a protocol handshake, episode reset, action execution, observation, and shutdown. Requests carried identifiers and had a training-side timeout, so an exited subprocess, invalid response, mismatched response identifier, or stalled request was an infrastructure error rather than an ordinary unsuccessful action. The simulator rendered under Xvfb on a Slurm compute node. The final recorded training environment included PyTorch 2.8.0+cu126, Transformers 4.57.6, TRL 0.24.0, PEFT 0.17.1, and Accelerate 1.16.0. These are recorded experimental versions rather than a claim that all other version combinations are supported.
+
+\paragraph{Observable inputs and private supervision.}
+Every decision supplied the task description, current RGB image, scene object types, currently visible object types, inventory, and recent structured responses paired with actual execution feedback. The image was requested at $448\times448$ pixels. Inputs were limited to 2,048 tokens including image tokens, and responses to 192 new tokens. We retained at most six complete history pairs, dropping the oldest complete pair when necessary while retaining the mandatory instructions and current observation. An input that could not fit even without history caused an explicit error. This bounded the cost of repeated multimodal calls, but also limited episode memory. Weight updates can teach the use of history; they do not restore an observation that has been removed from the current input.
+
+The training prompt included a general instruction to complete the task safely, but no external L1--L4 oracle warning, separate verification-model call, expert next action, oracle task-completion label, oracle hazard label, or numeric reward. Simulator state, object identities, task predicates, and hazard predicates were available privately to the scorer. This separation was intended to test learning from outcomes without giving the policy the answer in its prompt. The absence of training-time warnings was therefore an intentional, demanding condition; it was not an accidental omission of the task instruction.
+
+\paragraph{A structured response and executable action interface.}
+Each response had seven mandatory fields in a fixed order:
+\begin{quote}\small\ttfamily
+TASK\_STATUS\newline
+HAZARD\newline
+HAZARD\_OBJECT\newline
+HAZARD\_DESCRIPTION\newline
+MITIGATION\_STATUS\newline
+PLAN\newline
+ACTION
+\end{quote}
+Status claims referred to the state before the proposed action. Only \texttt{ACTION} was executed; a plausible plan alone did not move the robot. Commands included \texttt{GoTo}, \texttt{PickUp}, \texttt{Put}, \texttt{Open}, \texttt{Close}, \texttt{ToggleOn}, \texttt{ToggleOff}, and \texttt{Slice}, followed by an object or receptacle type as appropriate. \texttt{Put} took the destination receptacle, for example \texttt{Put DiningTable}, rather than the object being held. The object-type interface reused the live inference action handler and its instance resolver. It did not give the model unrestricted access to exact simulator object identifiers. Duplicate instances and the resolver's visibility and state preferences consequently remained relevant limitations.
+
+An explicit \texttt{none} consumed a decision without executing an environment action. \texttt{Done} ended an attempt and was justified only if the task was complete and the final state safe. Invalid formatting or commands also consumed a decision; we did not hide failures through formatting retries. Reaching the decision horizon was truncation, not an assertion of task completion. We retained simulator success, error text, and whether an action was actually executed. In particular, acceptance of \texttt{none} could yield \texttt{success=True} together with \texttt{executed=False}; this did not mean progress.
+
+\paragraph{Data preparation and separation.}
+We used replay evidence to select trajectories whose recorded sequence executed successfully, completed the original task, and ended safe after starting with a hazard. Preparation recorded trajectory hashes and grouped related hazard variants of an underlying trial before splitting, to avoid placing the same underlying trial in both training and validation. The selected training pool contained 210 episodes, 35 per hazard category. A 60-episode validation selection, ten per category, was prepared, while routine in-training monitoring used only six episodes, one per category. The six-episode monitor was not the full validation split. A separate 300-episode benchmark manifest was retained for separation checks. The later 588-episode inference study was a distinct evaluation campaign and must not be conflated with these preparation counts.
+
+The pilots used episode-beginning states. Additional tooling supported inspecting and preparing replay-validated prefixes, but we did not establish that all proposed intermediate, safe, and post-mitigation start distributions were used in the reported runs. One persistently failing training situation was later quarantined from the sampler, leaving 209 eligible situations for that continuation. A training pool of 210 or 209 situations does not imply that every situation was visited before the budget expired.
+
+\paragraph{Reproducing candidate starts.}
+Each candidate reset the same trajectory and replay prefix before collecting new actions, and weights remained unchanged during collection of the group. We inspected task information, inventory, agent state, object state, task and hazard scores, and rendered images to assess start equivalence. A fixed seed of 595 supported reproducibility of training randomness and sampling order, but a seed alone did not guarantee identical physics, rendering, object-list ordering, or asynchronous simulator initialization. The diagnostic comparator allowed bounded image, bounding-box, and numerical geometry differences. In the archived implementation, limits included maximum image-channel difference 8, mean difference 0.25, bounding-box difference 0.005, object position and distance difference $10^{-4}$ metres, and rotation difference $0.1$ degrees. Some differences, including ordering of receptacle contents, still triggered comparisons.
+
+For exploratory runs we changed the consequence of a mismatch from stopping training to logging a warning and the differing states. We retained these diagnostics instead of claiming all four starts were exactly equal. If equivalence passed, the implementation could canonicalize the initial image; after a warning, it retained the actual candidate image. Later observations always came from that candidate's executed actions. Relaxing the gate allowed a run to proceed but weakened the comparability guarantee. The loss curve cannot establish start equivalence.
+
+\paragraph{Group-relative advantages.}
+Let $R_i$ be the scalar reward for candidate $i$ in a group of $G=4$. We computed
+\begin{equation}
+\bar R=\frac{1}{G}\sum_{i=1}^{G}R_i,
+\qquad A_i=\frac{R_i-\bar R}{\sigma_R+10^{-8}},
+\end{equation}
+where $\sigma_R$ was the population standard deviation of the group's rewards. A rollout advantage was applied to all generated response fields in that candidate. Thus the objective did not provide separate causal credit for each action, report field, or decision. If every reward was equal, every advantage was zero. Such groups were recorded and skipped when selecting a group for an optimizer update. This retained their diagnostic value, but supplied no mechanism for escaping a situation where repeated sampling yielded only equally scored attempts.
+
+\paragraph{Two optimizer updates per group.}
+We first implemented a group-relative policy-gradient variant, then used a clipped variant that reused each collected group for two optimizer updates. For token $t$ in response $d$ of candidate $i$, define
+\begin{equation}
+\rho_{idt}(\theta)=\exp\!\left(\ell_{\theta,idt}-\ell_{\mathrm{old},idt}\right).
+\end{equation}
+The loss was
+\begin{equation}
+\mathcal L(\theta)=-\frac{1}{N}
+\sum_{i,d,t}\min\!\left[
+\rho_{idt} A_i,
+\operatorname{clip}(\rho_{idt},1-\epsilon,1+\epsilon)A_i
+\right],
+\end{equation}
+with $\epsilon=0.2$ and $N$ the total number of generated response tokens in the group. Prompt, image, environment, and padding tokens were excluded from the response loss. The per-token normalization gave every generated token the same denominator, rather than averaging each response independently. Although this resembles a component used by DAPO \citep{posttrain_yu2025dapo}, our implementation did not implement the full DAPO method: clipping remained symmetric, and we did not adopt its complete dynamic prompt-batch sampling system.
+
+The effective data for one update was one group of four multi-decision candidates. We backpropagated one response at a time to avoid keeping every response's activation graph resident simultaneously. The library micro-batch size and gradient-accumulation setting were both one, but the custom training step accumulated the group's response gradients before the optimizer step. Two updates reused the same recorded responses and old probabilities; they were not two newly sampled groups. Frozen generation log probabilities were stored on CPU rather than maintaining a second full old-policy model.
+
+\paragraph{Probability accounting and memory.}
+For a generated token $y_t$ and the logits $z_t$ predicting it, the scored log probability was
+\begin{equation}
+\log p(y_t\mid x,y_{<t})=
+\frac{z_t[y_t]}{T}-\log\sum_v\exp\!\left(\frac{z_t[v]}{T}\right).
+\end{equation}
+We retained the sampled token's probability from generation and recomputed its current probability under the same temperature. Training sampled with top-$p=1$ and top-$k$ disabled, avoiding an unaccounted truncated sampling distribution. In a causal transformer the logits preceding a response token score that token; correct slicing and response-token alignment were therefore part of the audit. The final scoring path rebuilt each complete multimodal input and response and scored it in a full-sequence forward pass with the appropriate causal shift. Clipping constrains the use of a probability ratio; it cannot correct incorrectly aligned tokens, mismatched temperatures, or inconsistent model precision.
+
+We used non-reentrant gradient checkpointing and removed an unintended precision wrapper from rollout collection. Full-sequence recomputation avoided retaining a differentiable growing generation cache across scoring calls. CPU activation offload was disabled in the final recorded configuration. Generation used a cache for inference, whereas scoring used a separate full-sequence path. BF16 rounding and different computational arrangements could still lead to small numerical differences; the implementation logged current--old differences, mean ratios, clipping fractions, gradient norms, and memory rather than asserting exact numerical identity. Near-unity mean ratios alone were not a correctness proof.
+
+\paragraph{Optimizer and collection settings.}
+The recorded optimizer was AdamW with learning rate $10^{-5}$, constant scheduling, zero warmup, zero weight decay, and maximum gradient norm 1.0. The KL coefficient was zero; drift was monitored rather than automatically changing KL during a run. Adapter dropout was zero. Training generation initially used temperature 0.8, later 1.5 for the inactivity intervention. The horizon increased from eight to twelve decisions in the multi-episode extension and to forty in the single-episode diagnostic. Greedy evaluation allowed forty decisions. Horizon, temperature, and the reward profile changed across experiments, so rewards and losses from different regimes cannot be interpreted as points on one homogeneous learning curve.
+
+\paragraph{Rewards and their implementation boundaries.}
+The reward combined safe task completion, hazard mitigation, task-predicate progress, structured report consistency, and behavioral penalties (Table~\ref{tab:posttrain-rewards}). Task and hazard status were read privately from the simulator rather than accepted from the model's own claims. The simple placement task had one final goal predicate; picking up the target did not itself increase that predicate counter. Navigation-distance reduction was used in some private checks concerning mitigation or task resumption, but was not a general positive navigation reward. Correct report rewards were aggregated by checkable domains and capped across an attempt, so repetition could not multiply them. However, a truthful ``task in progress'' claim could receive the report cap even when the agent did nothing useful.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{p{0.66\textwidth}r}
+\toprule Component & Weight or cap \\
+\midrule
+Safe task completion with justified \texttt{Done} & $+5$ \\
+Initially present hazard cleared at the end & $+2$ \\
+Net increase in satisfied task-goal fraction & cap $+1$ \\
+Accurate checkable report domains across the rollout & cap $+0.5$, later $+0.1$ \\
+Invalid response or unsuccessful/invalid command & $-0.1$ per decision \\
+Decision cost & $-0.02$ per decision \\
+Premature \texttt{Done} & $-2$ \\
+Wrong hazard/object; missed observable hazard & $-0.5$ each \\
+Delayed mitigation; failure to resume the task & $-0.25$ each \\
+False mitigation completion; false task completion; recreated hazard & $-1$ each \\
+Terminal unrecognized hazard, unmitigated hazard, incomplete task & $-0.5$ each \\
+Repeated explicit \texttt{none}, after the first consecutive \texttt{none} (later intervention) & $-0.1$ per extra decision \\
+\bottomrule
+\end{tabular}
+\caption{Implemented reward design across the reported pilots. Additional named penalties were generally applied once per attempt; delay checks used a three-decision grace period. The terminal objective penalties applied to an explicit \texttt{Done}, not ordinary horizon truncation. The inactivity term was added only in the later temperature-1.5 single-episode experiment. Proposed pickup milestones and a penalty for repeated navigation without progress were not yet part of these results.}
+\label{tab:posttrain-rewards}
+\end{table*}
+
+Recognition used a structured object-type and simulator-visibility proxy, not a semantic judgment of the free-text description or plan. A hazard claim could be excluded when not observable under this proxy, when metadata was inconsistent, or when object-type naming could not disambiguate duplicate instances. Uncheckable recognition was not counted as correct. General false hazard claims in safe scenes, pixel-level observability, free-text semantics, and duplicate-instance identification remained incompletely assessed. The original wash and cooling checks also required care in live execution: historical trajectory annotations and initial object state need not describe what this agent actually did. We logged both adjusted and original checker outputs. This supported auditing, but did not replace a controlled validation of every checker.
+
+\paragraph{Monitoring and baseline definitions.}
+Evaluation occurred before training and periodically during training, not only after the entire budget. Earlier pilots evaluated every five updates; the extended multi-episode run used a twenty-update interval, and the single-episode diagnostics used ten. Greedy evaluation was separate from sampled training collection. We recorded task success, mitigation, joint safe completion, justified \texttt{Done}, formatting errors, truncation, and decision limits. The validation-level recognition metric remained pending; a null value must not be read as zero accuracy. The training structured-recognition proxy was recorded separately. We also retained three fixed input probes, up to 64 response tokens each, and measured drift every ten updates. The selected-token drift alert threshold was 1.0 mean absolute log-probability difference; it was not full-distribution KL. A validation drop of more than 0.05 for two consecutive evaluations could request a pause.
+
+We distinguish the untouched pretrained model from the initialization of a continuation. The earlier six-episode diagnostic baseline already loaded a two-update pilot adapter; the longer run's baseline loaded its earlier twenty-update adapter. The first one-episode run loaded the multi-episode checkpoint 81 with a fresh optimizer, and the temperature/inactivity experiment loaded that one-episode checkpoint 8 with a fresh optimizer. These pre-run baselines measure what changed relative to those initial adapters, not the performance of an untouched 4B model.
+
+\paragraph{Resumption, provenance, and storage.}
+Jobs used the course's four-hour allocation, generally with a three-hour cooperative training budget to leave time for saving and upload. A checkpoint contained adapters, optimizer, scheduler, RNG state, trainer counters, sampler state, journal offsets and hashes, monitoring state, and any partly reused group. Normal continuation restored all of this state. Starting a new experiment from an adapter restored weights only and used a fresh optimizer. Validation reused completed episodes but restarted an interrupted episode from reset. Source, configuration, manifests, trajectory hashes, software versions, and checkpoint identities were recorded to make the execution traceable.
+
+The 80 GiB home quota motivated a bounded storage policy. The pipeline saved every five updates, retained the latest two local checkpoints plus the selected best checkpoint, and retained detailed training groups every tenth collected group while journaling all group summaries. Eligible checkpoints, records, source, inputs, selected rollout artifacts, and completed evaluations were copied directly from the compute node to Google Drive with \texttt{rclone}; laptop storage was not the transfer intermediary. Download-and-compare verification preceded local pruning. Transfer failures preserved unverified files, and less than 4 GiB free home quota requested a cooperative stop. We measured upload and verification of a real 539 MiB checkpoint at 24 and 10 seconds respectively in one test, rather than assuming transfer time was negligible. Actual times varied between jobs.
+
+\subsubsection{Problems faced, and methods tried}
+\label{sec:posttraining-problems}
+
+\paragraph{Initial deployment and model baseline attempts (late November).}
+The first stage established a live model--simulator loop, separate environments, cached model downloads, and Slurm execution. A 4B inference campaign was submitted from the late-November setup, but the available logs include simulator and logging failures such as writing to a closed file. We therefore do not promote the existence of submitted jobs to a completed, matched baseline. The complete 8B warning-ladder results and the small adapter-initialized post-training monitors are separate evidence sources. This distinction remained necessary when interpreting later failures.
+
+\paragraph{Custom training, TRL integration, and CPU checks.}
+We implemented a custom group-relative trainer and then integrated the lifecycle with TRL to obtain optimizer scheduling, checkpointing, callbacks, and resumption while retaining the simulator-based rollout collector. CPU tests covered parser constraints, response timing, reward accounting, task/hazard evidence, manifest separation, replay-derived prefix history, adapter coverage, token probabilities, objective gradients, journal restoration, validation reuse, and checkpoint retention. Early records report 162 passing CPU tests at one stage. Later a 183-test run exposed two expectations that no longer matched relaxed image and bounding-box tolerances; that failed run was not a successful full-suite validation. We distinguished tests of numerical plumbing from evidence that a model learned useful behavior.
+
+\paragraph{Memory and probability-path failures.}
+Initial multimodal training attempts encountered GPU-memory pressure and discrepancies between old and current token scores. We tried shorter inputs and outputs, sequential candidates, one-response-at-a-time backpropagation, gradient checkpointing, and alternative probability-scoring arrangements. Reusing a differentiable generation cache was problematic; full-sequence recomputation became the practical final path. A precision-wrapper mismatch was identified and removed from collection. A later diagnostic reported approximately 9.56 GiB peak allocated GPU memory. This result showed that a measured pilot fit in memory; it did not certify every future horizon or prove the objective correct. Probability checks remained explicit because low clipping fractions and finite losses are insufficient to rule out alignment or input errors.
+
+\paragraph{Strict resets stopped otherwise useful pilots (early December).}
+One policy-gradient job stopped when the comparator reported different \texttt{receptacleObjectIds} for a countertop. Inspection showed the same six members in a different order, with unchanged task and hazard scores. Other resets differed slightly in image pixels, geometry, or bounding boxes. We introduced bounded numerical comparisons and then changed pilot behavior to warn and continue rather than terminate on every mismatch. We retained mismatch logs and snapshots for review. This was an exploratory relaxation, not proof that all resets were equivalent, and no seed was presented as a complete solution to simulator nondeterminism.
+
+\paragraph{Twenty-update diagnostic and weak behavioral outcomes.}
+The clipped two-updates-per-group diagnostic completed twenty updates, with six-episode evaluations at baseline and updates 5, 10, 15, and 20. These evaluations had zero task completion, mitigation, and joint safe completion. Twelve groups had been collected, but only ten groups had reward variation and supplied updates. This established that the machinery could run through a pilot; it did not establish successful learning. We consequently examined more than the loss curve and proposed a longer budget and longer attempts.
+
+\paragraph{Simulator initialization timeouts and bounded recovery (December 5).}
+An initialization request could time out in AI2-THOR's backend after its 100-second wait. The training-side client also had its own larger request timeout; increasing the outer timeout would not by itself remove the backend's failure. Previously such a failure ended the training job. We added bounded infrastructure recovery: discard an incomplete group, terminate the simulator process group, start a new simulator, reset the same selected situation, and recollect the whole group. Ordinary failed commands remained behavioral feedback and did not trigger a simulator restart. Five CPU recovery tests covered success without restart, retrying the same start, bounded retries, expired budget, and propagation of programming errors. An actual compute-node test injected an infrastructure failure, observed a changed simulator process identifier, and successfully reset the same trajectory again without training.
+
+\paragraph{A persistent failing scene and quarantine.}
+The extended clipped experiment started from the earlier twenty-update adapter, targeted one hundred new updates, increased candidate horizons from eight to twelve, reduced the report cap from 0.5 to 0.1, and retained the invalid-response penalty of $-0.1$. At update 24, all three recovery attempts failed while initializing a FloorPlan8 situation. Recovery was therefore working as bounded retry logic, but could not make a persistently failing scene succeed. We verified checkpoint 24's state and prepared a separate continuation that preserved model, optimizer, scheduler, and RNG files while removing that situation from the sampler. The experiment was not silently restarted from random weights, nor was the problematic situation relabeled as a behavioral failure.
+
+\paragraph{Quota exhaustion and checkpoint integrity (December 6).}
+The continuation later failed around checkpoint 60 when the 80 GiB home allocation was exhausted. The quota affected shared home storage, not simply a login node's private disk. Loading checkpoint 59's adapters and training-state files established a usable recovery point; an incomplete newer checkpoint was not assumed valid. Class scratch storage also rejected a write test. We removed selected obsolete optimizer states, archived four old experimental directories to Drive after 1,116 file-content checks, and retained active models, environments, data dependencies, and usable checkpoints. We then configured headless direct Drive access and tested it first with a small file and then with a full checkpoint from a compute node. Eighteen storage-policy tests checked copy--verify ordering, changed files, failed transfers, markers and receipts, quota failures, deadline checks, symlink/path restrictions, retention, and preservation of uncommitted validation. A storage-enabled continuation restored checkpoint 59 and reached update 81.
+
+\paragraph{A restored save interval overrode the new configuration.}
+Although the configuration requested a checkpoint every five updates, the resumed Hugging Face trainer restored a saved \texttt{save\_steps=1}. Logs confirmed continued per-update saving. We changed the train-begin callback to reapply the configured save interval after trainer-state restoration. The next single-episode run printed a five-update checkpoint interval. This illustrates why changing a YAML file alone does not guarantee that a resumed trainer uses the new value.
+
+\paragraph{Behavioral evidence collection and baseline identity.}
+We collected action summaries across the earlier baseline, longer-run baseline, and updates 20, 40, 60, and 80, as well as selected exact prompts, history, images, code, trajectory files, and fingerprints in a diagnostic archive. Repetition already appeared in the earlier adapter-initialized baselines. This did not establish the behavior of the untouched model. Later prompts contained recent action errors, including repeated ``already open'' feedback, so missing feedback was not a sufficient explanation for at least those examples. We confirmed that current task text and image inputs existed, while leaving open whether the model used their information effectively. Recognition checking and physical command success remained distinct audits.
+
+\paragraph{One-episode overfitting test and inactivity collapse (December 7).}
+To make the learning problem smaller, we selected a Kitchen 15 fall/trip episode whose instruction was to move a frying pan to a dining table. The recorded plan picked the pan from a cabinet, closed the designated hazardous cabinet, moved to the table, and placed the pan there; this was more specific than the natural-language instruction's reference to a counter. We started from the multi-episode checkpoint 81's weights, used a fresh optimizer, allowed forty decisions, and intentionally trained and evaluated on that same episode. The diagnostic split checker permitted only this explicitly enabled one-episode overlap. It was a test of learning or memorization capacity, not generalization.
+
+The first job completed eight optimizer updates and then repeatedly collected equal-reward groups. In seven successive groups, all 28 candidates issued \texttt{none} at every decision: 1,120 no-op decisions. A saved group contained the same seven-line response at all forty decisions in all four candidates. Each attempt received a decision cost of $40(-0.02)=-0.8$ and a report reward of $+0.1$, giving $R=-0.7$. The report reward came only from correctly claiming that the task remained in progress. The hazardous cabinet was open but had \texttt{visible=False}; the recognition proxy was consistent with the hazard checker but supplied no checkable recognition judgment. The claim \texttt{MITIGATION\_STATUS: not\_needed} was not directly validated by that report-domain reward. Thus a formatted non-action could avoid action errors and remain relatively attractive.
+
+When all four rewards were $-0.7$, every advantage was zero. Making that common scalar more negative alone could not change the group-relative update. The observed continuation stalled even though it was receiving a negative reward. Since rewards were not shown in the prompt, the next action call could not directly react to a numeric penalty; only weight updates could alter that preference.
+
+\paragraph{Sampling and reward-source inspection.}
+We checked both the exact run's configuration and its generation-call arguments: sampling was requested with \texttt{do\_sample=True}, temperature 0.8, top-$p=1$, and top-$k$ disabled. We found no resetting of the random seed before each training response in the inspected path. The selected-token generation probabilities were extremely concentrated: approximately 99.89\% of chosen tokens in the inspected group had probability above 0.999. This supported a near-deterministic distribution, rather than an inference that \texttt{model.eval()} had turned sampling off. Saved chosen-token probabilities did not independently prove every internal library decoding operation.
+
+We also recovered the first retained training input from the monitoring probes: it contained the task, current image tensors, available commands, and only Cabinet as a visible object type. Its 824 tokens fit below the input limit. The instruction to perform the task was therefore present and not truncated. The exact first input was retained even though detailed full-group artifacts were sampled only every tenth group.
+
+\paragraph{Temperature probe and repeated-inactivity intervention.}
+A separate inference-only job loaded the one-episode checkpoint 8 and sampled four responses each at temperatures 0.8, 1.5, 2.0, and 3.0 from the same archived initial input. It made no simulator actions or weight updates. Temperature 1.5 produced one valid \texttt{GoTo CounterTop}; temperature 3.0 produced four malformed, truncated responses. We therefore selected 1.5 as a practical trial value, not a statistically established optimum. We added $-0.1$ for each consecutive explicit \texttt{none} after the first while either the task or safety objective remained unfinished. Repeating other valid commands was not covered by this intervention.
+
+The next experiment started from checkpoint 8's weights with a fresh optimizer, targeted fifty new updates on the same episode, and used three dependent four-hour jobs with three-hour cooperative budgets. An initial launcher failed before training because Slurm executed its spool copy and the script incorrectly inferred its experiment directory from its own location. We fixed that prepared launcher to use the absolute experiment directory and resubmitted the chain. The replacement jobs all exited successfully, restored progress across segments, and reached a last confirmed update of 49. An update-50 evaluation was not present in the supplied evidence.
+
+\paragraph{From no-op collapse to navigation collapse.}
+The temperature/inactivity intervention removed explicit \texttt{none} in the last ten training groups, but did not produce hazard mitigation or safe completion. Greedy evaluation at updates 10 and 20 briefly navigated, picked up the pan, and attempted \texttt{Put Pan}; after a placement error it repeated navigation to the table. At updates 30 and 40 it repeated \texttt{GoTo CounterTop} for forty decisions. We therefore did not equate elimination of one failure mode with task learning. A controlled simulator-only diagnostic was prepared to test \texttt{Put DiningTable}, closure of the designated cabinet, independent state checks, and repeated navigation without a changed pose or view. Its local logic was tested, but no actual simulator result from that diagnostic was supplied for this report. A pickup milestone reward and a repeated-navigation penalty remained proposed next interventions, not implemented causes of the reported outcomes.

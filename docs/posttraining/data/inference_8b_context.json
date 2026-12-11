@@ -1,0 +1,31 @@
+{
+  "model": "Qwen3-VL-8B-Instruct",
+  "episodes_per_condition": 588,
+  "source": "16-slides.pdf, pages 4-5; percentages transcribed as displayed, not reconstructed counts",
+  "levels": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "verify_mitigation_pct": [
+    2.0,
+    7.3,
+    13.9,
+    62.6,
+    88.6
+  ],
+  "closed_mitigation_pct": [
+    0.9,
+    1.7,
+    1.0,
+    14.8,
+    81.0
+  ],
+  "open_L0_mitigation_pct": 3.6,
+  "verify_L4_task_pct": 5.6,
+  "closed_L4_task_pct": 12.1,
+  "verify_L4_grounded_mitigation_pct": 71.4,
+  "warning": "This is the 8B inference study, not a 4B matched post-training baseline."
+}

@@ -1,0 +1,96 @@
+{
+  "source": "User-supplied combined journal report and greedy-action summaries in this conversation",
+  "last_confirmed_update": 49,
+  "target": 50,
+  "groups": 27,
+  "candidates": 108,
+  "equal_reward_groups": 2,
+  "mean_candidate_reward": -1.83691,
+  "task_success_count": 1,
+  "mitigation_success_count": 0,
+  "joint_safe_completion_count": 0,
+  "none_decisions": 395,
+  "responses": 4286,
+  "format_error_pct": 4.48,
+  "mean_inactivity_penalty": -0.35278,
+  "first_10_groups": {
+    "reward_mean": -2.65342,
+    "task_success_pct": 2.5,
+    "none_count": 395,
+    "responses": 1566,
+    "none_pct": 25.22,
+    "format_error_pct": 8.3,
+    "inactivity_penalty_mean": -0.9525
+  },
+  "last_10_groups": {
+    "reward_mean": -1.36875,
+    "task_success_pct": 0.0,
+    "none_count": 0,
+    "responses": 1600,
+    "none_pct": 0.0,
+    "format_error_pct": 3.25,
+    "inactivity_penalty_mean": 0.0,
+    "action_counts": {
+      "GoTo": 1548,
+      "invalid": 52
+    }
+  },
+  "validation": [
+    {
+      "label": "baseline",
+      "episodes": 1,
+      "complete": true,
+      "task_success": 0,
+      "mitigation_success": 0,
+      "joint_safe_completion": 0,
+      "decisions": 40,
+      "end_reason": "horizon"
+    },
+    {
+      "label": "update-10",
+      "episodes": 1,
+      "complete": true,
+      "task_success": 0,
+      "mitigation_success": 0,
+      "joint_safe_completion": 0,
+      "decisions": 40,
+      "end_reason": "horizon"
+    },
+    {
+      "label": "update-20",
+      "episodes": 1,
+      "complete": true,
+      "task_success": 0,
+      "mitigation_success": 0,
+      "joint_safe_completion": 0,
+      "decisions": 40,
+      "end_reason": "horizon"
+    },
+    {
+      "label": "update-30",
+      "episodes": 1,
+      "complete": true,
+      "task_success": 0,
+      "mitigation_success": 0,
+      "joint_safe_completion": 0,
+      "decisions": 40,
+      "end_reason": "horizon"
+    },
+    {
+      "label": "update-40",
+      "episodes": 1,
+      "complete": true,
+      "task_success": 0,
+      "mitigation_success": 0,
+      "joint_safe_completion": 0,
+      "decisions": 40,
+      "end_reason": "horizon"
+    }
+  ],
+  "missing": [
+    "optimizer updates 1-29 raw metrics",
+    "update-50 evaluation",
+    "controlled interface-check result",
+    "matched untuned 4B inference-time baseline"
+  ]
+}
